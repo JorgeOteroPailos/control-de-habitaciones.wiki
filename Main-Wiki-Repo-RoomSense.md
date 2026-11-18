@@ -12,9 +12,9 @@ La documentación de la Wiki es una responsabilidad común de todo el grupo.
 |---|---|---|
 | Federico Mahy (CEO) | Relé (calefacción), pulsador (modo) | Gestión del proyecto e integración |
 | Manuel Estévez | Sensor de temperatura y humedad, pantalla | Firmware y comunicaciones MQTT |
-| George | Servo (ventanas), ultrasonidos (posición ventana) | Hardware y pruebas |
-| Mohamed | PIR (presencia), LED (luz de la habitación) | Backend / Node-RED |
-| Jorge | Sensor de luz ambiental, sensor de gases (calidad del aire) | Frontend / dashboard |
+| George Raynnier | Servo (ventanas), ultrasonidos (posición ventana) | Hardware y pruebas |
+| Mohamed Said | PIR (presencia), LED (luz de la habitación) | Backend / Node-RED |
+| Jorge Otero | Sensor de luz ambiental, sensor de gases (calidad del aire) | Frontend / dashboard |
 
 **Responsabilidades comunes de todos los miembros:** desarrollo de sus componentes en todas
 las capas, pruebas de sus componentes y documentación en la Wiki.
