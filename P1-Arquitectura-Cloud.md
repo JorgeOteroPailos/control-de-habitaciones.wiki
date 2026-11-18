@@ -84,6 +84,58 @@ Los nodos MQTT aparecen como **conectado** y la consola de depuración muestra c
 los mensajes de las tres habitaciones con todos sus campos.
 
 
+## 3. Dashboard (Dashboard 2.0)
 
+Para la visualización se ha usado **Dashboard 2.0** (`@flowfuse/node-red-dashboard`),
+instalado desde *Gestionar paleta* en Node-RED. El dashboard es accesible en la ruta
+`/dashboard/roomsense` de la instancia de Node-RED en GitHub Codespaces.
+
+### Flujo
+<img width="968" height="500" alt="image" src="https://github.com/user-attachments/assets/bb1709cd-c894-4ce0-aeeb-d9e41d1f2a44" />
+
+
+Los datos que llegan por MQTT al nodo `Recibir sensores` se procesan por dos caminos:
+
+- **Valores actuales por habitación:** un nodo `switch` (`Por habitación`) separa los mensajes
+  según el campo `habitacion`. Para cada habitación, un nodo `function` (`Extraer habN`) divide
+  el mensaje en 5 salidas, una por widget: temperatura, humedad, CO₂, luz y estado
+  (presencia, posición de la ventana y modo).
+- **Históricos:** un nodo `function` (`Series gráficas`) genera dos mensajes, uno para la
+  temperatura y otro para el CO₂, usando el nombre de la habitación como `topic`. Así cada
+  gráfica dibuja una línea por habitación.
+
+### Diseño del dashboard
+El dashboard tiene una página, **RoomSense**, con un grupo (tarjeta) por habitación y un grupo
+de históricos:
+
+| Widget | Tipo | Rango | Tramos de color |
+|---|---|---|---|
+| Temperatura | Galga 3/4 | 10 – 35 °C | < 18 °C frío · 18–25 °C confort · > 25 °C calor |
+| Humedad | Galga 3/4 | 0 – 100 % | < 30 % seco · 30–70 % confort · > 70 % húmedo |
+| CO₂ | Galga 3/4 | 400 – 2000 ppm | < 800 ppm buena · 800–1200 ppm mejorable · > 1200 ppm ventilar |
+| Luz | Texto | — | Valor en lux |
+| Estado | Texto | — | Presencia, ventana y modo de funcionamiento |
+| Temperatura (°C) | Gráfica de líneas | 10 – 35 °C | Una serie por habitación, última hora |
+| CO₂ (ppm) | Gráfica de líneas | 400 – 2000 ppm | Una serie por habitación, última hora |
+
+Los tramos de color permiten ver de un vistazo si una habitación necesita ventilación o
+calefacción, que es la decisión que tomará el sistema de control.
+
+<img width="1277" height="538" alt="image" src="https://github.com/user-attachments/assets/0252e3db-335d-4f13-bc04-3eeb3e6b0e15" />
+
+<img width="631" height="494" alt="image" src="https://github.com/user-attachments/assets/a60bd142-7778-48ce-8899-2aac01c6160e" />
+
+<img width="1270" height="521" alt="image" src="https://github.com/user-attachments/assets/3d21a06f-0e44-494d-a627-ab0d5dd76ac0" />
+
+### Configuración de los widgets
+Ejemplo de configuración de la galga de CO₂: tipo *3/4 Gauge*, rango 400–2000 ppm y tres
+tramos de color.
+
+<img width="603" height="522" alt="image" src="https://github.com/user-attachments/assets/cdcb6f83-ceea-4005-a2a3-755cc1df2fe3" />
+
+<img width="603" height="522" alt="image" src="https://github.com/user-attachments/assets/9c0c6760-e5a1-4719-bba1-69abf8a63d93" />
+
+Las gráficas usan `msg.topic` como serie y conservan los datos de la última hora
+para que no crezcan sin límite.
 
 
