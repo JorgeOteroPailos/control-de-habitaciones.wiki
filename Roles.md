@@ -2,21 +2,21 @@
 
 ## Objetivo
 
-Este documento establece una primera distribución de las áreas del proyecto **Control de habitaciones** entre Jorge, Federico, Mohamed, Manuel y George. La propuesta respeta las preferencias iniciales —Federico más centrado en hardware y Jorge y Manuel en frontend— y reparte las áreas de mayor carga entre varias personas.
+Este documento establece una primera distribución de las áreas del proyecto **Control de habitaciones** entre Jorge, Federico, Mohamed, Manuel y George.
 
-La asignación indica quién coordina cada área y quién la apoya; no crea silos. Las decisiones que afecten a interfaces entre componentes se acuerdan entre las personas implicadas.
+La asignación indica quién coordina cada área y quién la apoya; no crea silos. Las decisiones que afecten a interfaces entre componentes se acuerdan entre las personas implicadas. A lo largo del proyecto, todos los integrantes participarán en todas las áreas, pero este reparto indica qué área priorizará cada uno.  
 
 ## Reparto propuesto
 
 | Área | Responsable principal | Apoyo | Alcance |
 |---|---|---|---|
-| **Backend** | Mohamed | Jorge | Servicios, API, lógica de aplicación e integración con los datos del sistema. Jorge apoya especialmente en el contrato entre backend y frontend. |
-| **Frontend** | Jorge y Manuel (corresponsables) | Mohamed | Interfaz de usuario, vistas y comunicación con el backend. Jorge y Manuel comparten planificación y revisión; pueden repartirse pantallas o funcionalidades según avance el proyecto. |
+| **Backend** | Federico | Jorge | Servicios, API, lógica de aplicación e integración con los datos del sistema. Jorge apoya especialmente en el contrato entre backend y frontend. |
+| **Frontend** | Jorge | Manuel | Interfaz de usuario, vistas y comunicación con el backend. Jorge y Manuel comparten planificación y revisión; pueden repartirse pantallas o funcionalidades según avance el proyecto. |
 | **Firmware edge** | Mohamed | Federico | Lógica que se ejecuta en el dispositivo edge y comunicación con sensores, actuadores y backend. Mohamed coordina el software; Federico ayuda con las particularidades del hardware. |
 | **Hardware** | Federico | Mohamed | Selección y conexión de componentes, montaje, alimentación y comprobación del funcionamiento físico. Federico concentra aquí su dedicación principal. |
-| **Pruebas y calidad** | Manuel | George y el resto del equipo | Plan de pruebas, comprobaciones funcionales y registro de defectos. Cada responsable prueba también su componente; Manuel coordina la visión de conjunto y George ayuda a verificar los flujos integrados. |
-| **Gestión e integración** | George | Jorge | Seguimiento de tareas, acuerdos entre áreas, integración de componentes y coordinación de entregas. Jorge ayuda con las decisiones técnicas que afecten a la arquitectura. |
-| **Documentación** | George | Todos; Jorge revisa la parte técnica | Organización y mantenimiento de la documentación del proyecto. Cada persona redacta o actualiza la información de su área; George procura que quede integrada y consistente. |
+| **Pruebas y calidad** | Mohamed | George y el resto del equipo | Plan de pruebas, comprobaciones funcionales y registro de defectos. Cada responsable prueba también su componente; Manuel coordina la visión de conjunto y George ayuda a verificar los flujos integrados. |
+| **Gestión e integración** | George | Mohamed | Seguimiento de tareas, acuerdos entre áreas, integración de componentes y coordinación de entregas. Jorge ayuda con las decisiones técnicas que afecten a la arquitectura. |
+| **Documentación** | Manuel | Todos; Jorge revisa la parte técnica | Organización y mantenimiento de la documentación del proyecto. Cada persona redacta o actualiza la información de su área; George procura que quede integrada y consistente. |
 
 ## Por qué este reparto
 
