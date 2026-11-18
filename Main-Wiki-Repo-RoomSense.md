@@ -1,14 +1,23 @@
 # Grupo 3: RoomSense
 
 ## Miembros y roles
-| Miembro | Rol | Responsabilidades | Sensores/actuadores |
-|---|---|---|---|
-| Federico Mahy | CEO – Gestión e integración | Planificación, reparto de tareas, control de plazos e integración entre capas | Relé (calefacción), pulsador (modo) |
-| Manuel Estévez | Firmware edge | Programación de los ESP32, comunicación MQTT y formato de los mensajes | Sensor de temperatura y humedad, pantalla |
-| George | Hardware y pruebas | Montaje y conexionado de sensores y actuadores, pruebas de extremo a extremo | Servo (ventanas), ultrasonidos (posición ventana) |
-| Mohamed | Backend / Cloud | Flujos de Node-RED, lógica de control e integración de APIs | PIR (presencia), LED (luz de la habitación) |
-| Jorge | Frontend y documentación | Dashboard y mantenimiento de la Wiki | Sensor de luz ambiental, sensor de gases (calidad del aire) |
 
+El desarrollo es compartido: cada miembro es responsable de sus sensores/actuadores
+de extremo a extremo (montaje, firmware, integración en la nube, dashboard y documentación),
+por lo que todos participamos en todas las capas del sistema.
+Además, cada miembro coordina un área para mantener la coherencia del conjunto.
+La documentación de la Wiki es una responsabilidad común de todo el grupo.
+
+| Miembro | Sensores/actuadores a cargo | Área que coordina |
+|---|---|---|
+| Federico Mahy (CEO) | Relé (calefacción), pulsador (modo) | Gestión del proyecto e integración |
+| Manuel Estévez | Sensor de temperatura y humedad, pantalla | Firmware y comunicaciones MQTT |
+| George | Servo (ventanas), ultrasonidos (posición ventana) | Hardware y pruebas |
+| Mohamed | PIR (presencia), LED (luz de la habitación) | Backend / Node-RED |
+| Jorge | Sensor de luz ambiental, sensor de gases (calidad del aire) | Frontend / dashboard |
+
+**Responsabilidades comunes de todos los miembros:** desarrollo de sus componentes en todas
+las capas, pruebas de sus componentes y documentación en la Wiki.
 ## Descripción del proyecto
 RoomSense es un sistema IoT de control de la climatización para varias habitaciones de un recinto.
 Cada habitación mide temperatura, humedad, calidad del aire (CO<sub>2</sub>), luz y presencia, y el sistema
