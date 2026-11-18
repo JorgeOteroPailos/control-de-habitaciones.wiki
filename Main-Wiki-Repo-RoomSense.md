@@ -60,3 +60,8 @@ en una pantalla local, y el modo (ventilar o calefactar) se puede cambiar manual
 | Apertura / cierre de ventanas | Servomotor SG90 (9 g) | PWM | Posición 45 de la lista del kit |
 | Calefacción | Módulo de relé simple | Digital | Project 38: Single Relay |
 | Pantalla con resumen de datos | Pantalla LCD | — | Project 47: LCD Display |
+
+
+
+
+<img width="1312" height="610" alt="Captura desde 2026-11-18 20-49-29" src="https://github.com/user-attachments/assets/dfe6464f-7154-4f95-83f6-256b9ede54a4" />
