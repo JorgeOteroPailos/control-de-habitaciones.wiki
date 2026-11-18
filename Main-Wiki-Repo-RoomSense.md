@@ -18,17 +18,18 @@ La documentación de la Wiki es una responsabilidad común de todo el grupo.
 
 **Responsabilidades comunes de todos los miembros:** desarrollo de sus componentes en todas
 las capas, pruebas de sus componentes y documentación en la Wiki.
+
+**Roles flexibles:** el reparto anterior es orientativo. Si un área o un componente necesita
+más personal en algún momento del proyecto, cualquier miembro puede pasar a apoyarla, siempre
+en coordinación con el responsable de esa área y con el resto del grupo, para que la carga de
+trabajo esté equilibrada y el proyecto avance sin bloqueos.
+
 ## Descripción del proyecto
 RoomSense es un sistema IoT de control de la climatización para varias habitaciones de un recinto.
 Cada habitación mide temperatura, humedad, calidad del aire (CO<sub>2</sub>), luz y presencia, y el sistema
 decide de forma automática si ventilar (abriendo las ventanas) o calefactar, teniendo en cuenta
 el clima exterior obtenido de una API meteorológica. Los datos se muestran en un dashboard y
 en una pantalla local, y el modo (ventilar o calefactar) se puede cambiar manualmente con un pulsador.
-
-**Roles flexibles:** el reparto anterior es orientativo. Si un área o un componente necesita
-más personal en algún momento del proyecto, cualquier miembro puede pasar a apoyarla, siempre
-en coordinación con el responsable de esa área y con el resto del grupo, para que la carga de
-trabajo esté equilibrada y el proyecto avance sin bloqueos.
 
 ## Sensores y actuadores
 
