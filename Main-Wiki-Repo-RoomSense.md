@@ -24,3 +24,35 @@ Cada habitación mide temperatura, humedad, calidad del aire (CO<sub>2</sub>), l
 decide de forma automática si ventilar (abriendo las ventanas) o calefactar, teniendo en cuenta
 el clima exterior obtenido de una API meteorológica. Los datos se muestran en un dashboard y
 en una pantalla local, y el modo (ventilar o calefactar) se puede cambiar manualmente con un pulsador.
+
+
+
+## Sensores y actuadores
+
+### Sensores
+
+| Variable medida | Componente | Interfaz | Referencia / Observaciones |
+|---|---|---|---|
+| Temperatura | SCD30 | I²C | Usado en otra materia. Un solo módulo mide las tres variables |
+| Humedad relativa | SCD30 | I²C | (mismo módulo) |
+| CO₂ | SCD30 | I²C | (mismo módulo) |
+| Luz interior | BH1750 | I²C | Usado en otra materia. **Alternativa:** sensor nº 21 de la lista del kit |
+| Presencia | Sensor PIR | Digital | Sensor nº 18 de la lista del kit |
+| Cambio de modo (ventilar / calefacción) | Pulsador | Digital | Posición 7 de la lista del kit |
+| Posición de las ventanas (abierta / cerrada) | Sensor de efecto Hall | Digital | Sensor nº 12 de la lista del kit |
+
+### Fuentes de datos externas
+
+| Dato | Fuente | Observaciones |
+|---|---|---|
+| Clima exterior | API de OpenWeatherMap | Condiciones meteorológicas actuales |
+| Hora local | API de OpenWeatherMap | Se obtiene en la misma consulta |
+
+### Actuadores
+
+| Función | Componente | Control | Referencia / Observaciones |
+|---|---|---|---|
+| Luz de la habitación | LED de 3 W | PWM | Simula la iluminación. 3.º en la lista del kit |
+| Apertura / cierre de ventanas | Servomotor SG90 (9 g) | PWM | Posición 45 de la lista del kit |
+| Calefacción | Módulo de relé simple | Digital | Project 38: Single Relay |
+| Pantalla con resumen de datos | Pantalla LCD | — | Project 47: LCD Display |
