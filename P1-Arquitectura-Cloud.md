@@ -2,7 +2,7 @@
 
 ## 1. Diseño de la arquitectura
 
-<img width="1549" height="400" alt="Captura desde 2026-11-18 21-16-58" src="https://github.com/user-attachments/assets/a414782a-0b32-49ce-b28d-1b64a0fa5f43" />
+<img width="1549" height="450" alt="Captura desde 2026-11-18 21-16-58" src="https://github.com/user-attachments/assets/a414782a-0b32-49ce-b28d-1b64a0fa5f43" />
 
 
 La arquitectura se organiza en tres capas más los servicios externos:
@@ -29,7 +29,7 @@ Node-RED se ejecuta en un GitHub Codespace del repositorio del grupo:
 El flujo se guarda en `datos_nodered/flows.json` dentro del repositorio.
 
 ### Flujo implementado
-<img width="1312" height="610" alt="Captura desde 2026-11-18 20-49-29" src="https://github.com/user-attachments/assets/dfe6464f-7154-4f95-83f6-256b9ede54a4" />
+<img width="1312" height="450" alt="Captura desde 2026-11-18 20-49-29" src="https://github.com/user-attachments/assets/dfe6464f-7154-4f95-83f6-256b9ede54a4" />
 
 El flujo tiene dos partes:
 
