@@ -2,6 +2,7 @@
 
 ## 1. Diseño de la arquitectura
 
+<img width="1549" height="717" alt="Captura desde 2026-11-18 21-16-58" src="https://github.com/user-attachments/assets/a414782a-0b32-49ce-b28d-1b64a0fa5f43" />
 
 
 La arquitectura se organiza en tres capas más los servicios externos:
