@@ -2,7 +2,7 @@
 
 ## 1. Diseño de la arquitectura
 
-<img width="1540" height="450" alt="image" src="https://github.com/user-attachments/assets/4d592dff-27c7-4f45-9aa9-51ab6ef87a81" />
+<img width="1540" height="450" alt="image" src="https://github.com/user-attachments/assets/c03bb66a-c40c-4d0d-a7ee-4b82c8758c3a" />
 
 
 
