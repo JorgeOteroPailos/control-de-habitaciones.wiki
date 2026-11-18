@@ -10,11 +10,11 @@ La documentación de la Wiki es una responsabilidad común de todo el grupo.
 
 | Miembro | Sensores/actuadores a cargo | Área que coordina |
 |---|---|---|
-| Federico Mahy (CEO) | Relé (calefacción), pulsador (modo) | Gestión del proyecto e integración |
-| Manuel Estévez | Sensor de luz ambiental, sensor de gases (calidad del aire) | Firmware y comunicaciones MQTT |
-| George Raynnier | Servo (ventanas), ultrasonidos (posición ventana) | Hardware y pruebas |
-| Mohamed Said | PIR (presencia), LED (luz de la habitación) | Backend / Node-RED |
-| Jorge Otero | Sensor SCD30 (CO₂, temperatura y humedad), pantalla | Frontend / dashboard |
+| Federico Mahy (CEO) | PIR (presencia), LED de 3 W (luz de la habitación) | Gestión del proyecto e integración |
+| Manuel Estévez | BH1750 (luz interior), API de OpenWeatherMap (clima y hora local) | Firmware y comunicaciones MQTT |
+| George Raynnier | Servo SG90 (ventanas), sensor de efecto Hall (posición de las ventanas) | Hardware y pruebas |
+| Mohamed Said | Relé (calefacción), pulsador (cambio de modo) | Backend / Node-RED |
+| Jorge Otero | SCD30 (CO₂, temperatura y humedad), pantalla LCD | Frontend / dashboard |
 
 **Responsabilidades comunes de todos los miembros:** desarrollo de sus componentes en todas
 las capas, pruebas de sus componentes y documentación en la Wiki.
