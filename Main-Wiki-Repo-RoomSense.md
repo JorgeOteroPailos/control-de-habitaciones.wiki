@@ -25,7 +25,10 @@ decide de forma automática si ventilar (abriendo las ventanas) o calefactar, te
 el clima exterior obtenido de una API meteorológica. Los datos se muestran en un dashboard y
 en una pantalla local, y el modo (ventilar o calefactar) se puede cambiar manualmente con un pulsador.
 
-
+**Roles flexibles:** el reparto anterior es orientativo. Si un área o un componente necesita
+más personal en algún momento del proyecto, cualquier miembro puede pasar a apoyarla, siempre
+en coordinación con el responsable de esa área y con el resto del grupo, para que la carga de
+trabajo esté equilibrada y el proyecto avance sin bloqueos.
 
 ## Sensores y actuadores
 
