@@ -138,4 +138,11 @@ tramos de color.
 Las gráficas usan `msg.topic` como serie y conservan los datos de la última hora
 para que no crezcan sin límite.
 
+## 4. Integración con OpenWeatherMap
+
+La integración de OpenWeatherMap (clima exterior y hora local), junto con el control de
+actuadores y el sinóptico SCADA, está documentada en una página aparte:
+
+➡️ **[Clima, Control de Actuadores y Sinóptico SCADA](https://github.com/JorgeOteroPailos/control-de-habitaciones/wiki/Clima,-Control-de-Actuadores-y-Sinoptico-SCADA)**
+
 
