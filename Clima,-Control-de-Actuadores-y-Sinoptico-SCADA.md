@@ -19,6 +19,31 @@ Se han desarrollado e integrado en **Node-RED (Dashboard 2.0)** tres módulos cl
 * **Visualización en Dashboard:** Representación mediante galgas gráficas (`ui-gauge`) y tarjetas de estado en el grupo *Exterior Clima Santiago de Compostela*, acompañadas de un reloj digital en tiempo real (`hora Europa/Madrid`).
 * **Enlace entre pestañas y persistencia:** Mediante nodos `link out` / `link in` y variables de contexto (`flow.set('ultimo_clima')`), el estado meteorológico exterior se inyecta directamente en el plano SCADA y se recupera automáticamente al recargar la página (`ui-event`) sin esperar al siguiente ciclo de consulta de la API.
 
+#### Flujo en Node-RED
+El nodo `openweathermap in` consulta el tiempo actual de Santiago de Compostela y reparte la
+respuesta a tres nodos `change` (temperatura, humedad y estado del cielo), que alimentan el
+dashboard. La misma respuesta se envía también al sinóptico SCADA.
+
+<img width="808" height="350" alt="Foto1" src="https://github.com/user-attachments/assets/9924eb77-63a7-425c-be35-91364437695e" />
+
+#### Configuración del nodo
+Consulta del tiempo actual (*current*) por coordenadas de Santiago de Compostela
+(42.8805, −8.5457), con las descripciones en español. La API key se guarda en las
+credenciales del nodo.
+
+<img width="491" height="454" alt="Foto2" src="https://github.com/user-attachments/assets/10fd0fd7-fc4c-432c-a06e-f561cf39e695" />
+
+#### Respuesta de la API
+Mensaje recibido de OpenWeatherMap en la consola de depuración. Los campos que se usan son
+`tempc` (temperatura en °C), `humidity` (humedad en %) y `detail` (estado del cielo).
+
+<img width="761" height="523" alt="foto3" src="https://github.com/user-attachments/assets/2da3dedf-8244-453e-b0d0-d7d88f019d15" />
+
+#### Resultado en el dashboard
+Tarjeta **Exterior Clima Santiago de Compostela** con los datos en tiempo real y la hora local.
+
+<img width="950" height="371" alt="Foto4" src="https://github.com/user-attachments/assets/771a42df-9336-4857-b783-4620aabfe103" />
+
 ---
 
 ### B. Control Maestro Unificado de Actuadores (`P3 Actuadores George`)
