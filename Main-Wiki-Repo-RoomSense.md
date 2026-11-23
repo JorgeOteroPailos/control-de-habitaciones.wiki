@@ -8,13 +8,15 @@ por lo que todos participamos en todas las capas del sistema.
 Además, cada miembro coordina un área para mantener la coherencia del conjunto.
 La documentación de la Wiki es una responsabilidad común de todo el grupo.
 
-| Miembro | Sensores/actuadores a cargo | Área que coordina |
+| Miembro | Nodo IoT a cargo | Área que coordina |
 |---|---|---|
-| Federico Mahy (CEO) | PIR (presencia), LED de 3 W (luz de la habitación) | Gestión del proyecto e integración |
-| Manuel Estévez | BH1750 (luz interior), API de OpenWeatherMap (clima y hora local) | Firmware y comunicaciones MQTT |
-| George Raynnier | Servo SG90 (ventanas), sensor de efecto Hall (posición de las ventanas) | Hardware y pruebas |
-| Mohamed Said | Relé (calefacción), pulsador (cambio de modo) | Backend / Node-RED |
-| Jorge Otero | SCD30 (CO₂, temperatura y humedad), pantalla LCD | Frontend / dashboard |
+| Federico Mahy (CEO) | Nodo 2: presencia (PIR) + luz (LED de 3 W) | Gestión del proyecto e integración |
+| Manuel Estévez | Por decidir (nodo 1 o nodo 3) | Firmware y comunicaciones MQTT |
+| George Raynnier | Nodo 4: ventana (servo SG90 + sensor de efecto Hall) | Hardware y pruebas |
+| Mohamed Said | Nodo 5: calefacción (relé) + pulsador de modo | Backend / Node-RED |
+| Jorge Otero | Por decidir (nodo 1 o nodo 3) | Frontend / dashboard |
+
+El detalle de cada nodo está en la página [P3 – Nodos IoT](P3-Nodos-IoT).
 
 **Responsabilidades comunes de todos los miembros:** desarrollo de sus componentes en todas
 las capas, pruebas de sus componentes y documentación en la Wiki.
@@ -50,7 +52,7 @@ en una pantalla local, y el modo (ventilar o calefactar) se puede cambiar manual
 | Dato | Fuente | Observaciones |
 |---|---|---|
 | Clima exterior | API de OpenWeatherMap | Condiciones meteorológicas actuales |
-| Hora local | API de OpenWeatherMap | Se obtiene en la misma consulta |
+| Hora local | Reloj del sistema (zona `Europe/Madrid`) | Se calcula en Node-RED |
 
 ### Actuadores
 
@@ -63,3 +65,4 @@ en una pantalla local, y el modo (ventilar o calefactar) se puede cambiar manual
 
 ## Prácticas
 - [P1 – Arquitectura Cloud con Node-RED](P1-Arquitectura-Cloud)
+- [P3 – Nodos IoT](P3-Nodos-IoT)
