@@ -9,7 +9,7 @@ una función concreta:
 
 | Nodo | Función | Componentes | Responsable |
 |---|---|---|---|
-| 1 | Pantalla | Pantalla LCD | Por decidir |
+| 1 | Pantalla | Pantalla LCD | Manuel Estévez |
 | 2 | Presencia e iluminación | Sensor PIR, LED de 3 W | Federico Mahy |
 | 3 | Calidad del aire y luz | SCD30 (CO₂, temperatura, humedad), BH1750 (luz) | Por decidir |
 | 4 | Ventana | Servomotor SG90, sensor de efecto Hall | George Raynnier |
