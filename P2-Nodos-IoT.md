@@ -11,7 +11,7 @@ una función concreta:
 |---|---|---|---|
 | 1 | Pantalla | Pantalla LCD | Manuel Estévez |
 | 2 | Presencia e iluminación | Sensor PIR, LED de 3 W | Federico Mahy |
-| 3 | Calidad del aire y luz | SCD30 (CO₂, temperatura, humedad), BH1750 (luz) | Por decidir |
+| 3 | Calidad del aire y luz | SCD30 (CO₂, temperatura, humedad), BH1750 (luz) | Jorge Otero |
 | 4 | Ventana | Servomotor SG90, sensor de efecto Hall | George Raynnier |
 | 5 | Calefacción y modo | Módulo de relé (calefacción), pulsador | Mohamed Said |
 
