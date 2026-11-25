@@ -1,4 +1,4 @@
-# P3 – Nodos IoT
+# P2 – Nodos IoT
 
 ## Organización de los nodos
 
