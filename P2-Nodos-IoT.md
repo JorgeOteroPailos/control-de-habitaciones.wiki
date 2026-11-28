@@ -154,7 +154,7 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
     ```json
     { "habitacion": "hab1", "ventana": "CERRADA", "angulo": 0, "luz": "ON", "calefaccion": "OFF" }
     ```
-### Nota: **Código de programación del Nodo** [carpeta George/hardware](https://github.com)
+### Nota: **Código de programación del Nodo** [carpeta George/hardware](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/George/hardware)
 ---
 
 ## Nodo 5 – Calefacción y modo
