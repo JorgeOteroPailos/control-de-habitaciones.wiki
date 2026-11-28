@@ -58,8 +58,7 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
 
 ## Nodo 2 – Presencia e iluminación
 **Responsable:** Federico Mahy
-**Código:** [carpeta](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Federico%20Mahy)
-
+**Código:** [Federico Mahy/nodo2Firmware](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Federico%20Mahy/nodo2Firmware) · Flujos de Node-RED: [datos_nodered/flows.json](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/datos_nodered/flows.json)
 
 Nodo de la **habitación 1** que detecta la presencia con un sensor PIR y controla la luz de la
 habitación. No toma decisiones por sí mismo: publica la presencia y ejecuta las órdenes de luz
@@ -93,9 +92,15 @@ que recibe de Node-RED.
 Placa de dos caras: las pistas en naranja van por la cara superior y las amarillas por la inferior.
 
 ### Montaje real
-Pendiente de recibir los componentes. Mientras tanto, el nodo funciona en **modo simulación**
-sobre la FireBeetle 2 ESP32-S3: la presencia alterna cada minuto entre `false` y `true`, y la luz
-escribe por el monitor serie la acción que realizaría.
+Todavía no se dispone de los componentes, por lo que, de acuerdo con el profesor, el nodo
+funciona en **modo simulación** sobre la placa real **FireBeetle 2 ESP32-S3**:
+
+- **PIR:** la presencia alterna cada minuto entre `false` y `true`.
+- **Luz:** en lugar de encender el LED, se escribe por el monitor serie la acción que se
+  realizaría (`[SIM] Luz -> ENCENDIDA` / `APAGADA`).
+
+La comunicación MQTT con Node-RED es real. Cuando lleguen los componentes basta con poner
+`#define SIMULAR 0` en el firmware, y se añadirán aquí las fotos del montaje.
 
 ### Firmware
 El código está organizado para que sea fácil pasar de la simulación al hardware real:
