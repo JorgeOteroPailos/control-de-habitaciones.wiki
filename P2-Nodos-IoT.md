@@ -221,11 +221,11 @@ Led amarillo iluminación, led rojo sobre el protoboard calefacción.( Se pueden
 <img width="600" height="500" alt="20261128_202422" src="https://github.com/user-attachments/assets/361e6f8d-7369-4377-b940-af2ed5dbc3af" />
 
 El led verde de la placa FireBeetle2 indica actividad del servo (apertura y cierre de ventana).
-
+<img width="600" height="300" alt="20261128_202500" src="https://github.com/user-attachments/assets/96e0feaa-29ae-42c3-8df8-e6e1f1e67a8c" />
 <img width="600" height="300" alt="Monitor_Nodo" src="https://github.com/user-attachments/assets/d1abd2c1-559f-41b5-9e35-850533955a01" />
 
 ### Conexión con Node-RED
-* **Bróker MQTT:** `test.mosquitto.org` (Puerto `1883`).
+***Bróker MQTT:** `test.mosquitto.org` (Puerto `1883`).
 * **Suscripción (Órdenes desde Dashboard):**
   * **Tópico:** `roomsenseg3/hab1/actuadores` *(configurable para `hab1`–`hab5` mediante la constante `HABITACION`)*.
   * **Payload JSON recibido:**
