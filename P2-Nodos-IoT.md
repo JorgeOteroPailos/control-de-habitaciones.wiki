@@ -182,7 +182,7 @@ aunque se haya encendido desde el dashboard.
 **Responsable:** George Raynnier Cardozo M.
 **Código:** [carpeta](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/George/)
 ### Diseño en Fritzing
-<img width="600" height="400" alt="Nodo_George1" src="https://github.com/user-attachments/assets/9e0aefe0-508e-4ce6-bc12-886179786ed4" />
+<img width="800" height="500" alt="Nodo_George1" src="https://github.com/user-attachments/assets/9e0aefe0-508e-4ce6-bc12-886179786ed4" />
 
 * **Actuadores y sensores integrados:**
   * **Servomotor SG90** (accionamiento de ventana) conectado al pin PWM **`D2` (`GPIO 3`)** y alimentado a `5V` (`VCC`).
@@ -205,7 +205,7 @@ aunque se haya encendido desde el dashboard.
 | **LED Estado Integrado** | LED azul placa | **`D13` (`GPIO 21`)** | Parpadea durante el recorrido del servo; fijo en `ABIERTA` |
 
 ### PCB
-<img width="600" height="400" alt="PCB_Nodo_George" src="https://github.com/user-attachments/assets/2547e9e2-135d-47bf-8efd-8f4f05db8923" />
+<img width="600" height="500" alt="PCB_Nodo_George" src="https://github.com/user-attachments/assets/2547e9e2-135d-47bf-8efd-8f4f05db8923" />
 
 * Montaje prototipo en **protoboard** sobre la placa **DFRobot FireBeetle 2 ESP32-S3** con resistencias limitadoras de `220 Ω` para las etapas de salida y bus común de alimentación (`3V3`, `5V` y `GND`), listo para migración a placa perforada o PCB.
 
@@ -221,8 +221,8 @@ Led amarillo iluminación, led rojo sobre el protoboard calefacción.( Se pueden
 <img width="600" height="500" alt="20261128_202422" src="https://github.com/user-attachments/assets/361e6f8d-7369-4377-b940-af2ed5dbc3af" />
 
 El led verde de la placa FireBeetle2 indica actividad del servo (apertura y cierre de ventana).
-<img width="600" height="300" alt="20261128_202500" src="https://github.com/user-attachments/assets/96e0feaa-29ae-42c3-8df8-e6e1f1e67a8c" />
-<img width="600" height="300" alt="Monitor_Nodo" src="https://github.com/user-attachments/assets/d1abd2c1-559f-41b5-9e35-850533955a01" />
+<img width="600" height="400" alt="20261128_202500" src="https://github.com/user-attachments/assets/96e0feaa-29ae-42c3-8df8-e6e1f1e67a8c" />
+<img width="600" height="200" alt="Monitor_Nodo" src="https://github.com/user-attachments/assets/d1abd2c1-559f-41b5-9e35-850533955a01" />
 
 ### Conexión con Node-RED
 ***Bróker MQTT:** `test.mosquitto.org` (Puerto `1883`).
@@ -239,7 +239,7 @@ El led verde de la placa FireBeetle2 indica actividad del servo (apertura y cier
     ```json
     { "habitacion": "hab1", "ventana": "CERRADA", "angulo": 0, "luz": "ON", "calefaccion": "OFF" }
     ```
-<img width="500" height="500" alt="graf_mqtt" src="https://github.com/user-attachments/assets/0a5c3a6f-0641-4bb4-9485-b309fdb061e1" />
+<img width="300" height="300" alt="graf_mqtt" src="https://github.com/user-attachments/assets/0a5c3a6f-0641-4bb4-9485-b309fdb061e1" />
 
 ### Nota: **Código de programación del Nodo** [carpeta George/hardware](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/George/hardware/nodo_hab1_firebeetle.ino)
 ---
