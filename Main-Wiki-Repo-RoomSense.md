@@ -11,12 +11,12 @@ La documentación de la Wiki es una responsabilidad común de todo el grupo.
 | Miembro | Nodo IoT a cargo | Área que coordina |
 |---|---|---|
 | Federico Mahy (CEO) | Nodo 2: presencia (PIR) + luz (LED de 3 W) | Gestión del proyecto e integración |
-| Manuel Estévez | Por decidir (nodo 1 o nodo 3) | Firmware y comunicaciones MQTT |
+| Manuel Estévez | Nodo 1: pantalla LCD | Firmware y comunicaciones MQTT |
 | George Raynnier | Nodo 4: ventana (servo SG90 + sensor de efecto Hall) | Hardware y pruebas |
 | Mohamed Said | Nodo 5: calefacción (relé) + pulsador de modo | Backend / Node-RED |
-| Jorge Otero | Por decidir (nodo 1 o nodo 3) | Frontend / dashboard |
+| Jorge Otero | Nodo 3: calidad del aire y luz (SCD30 + BH1750) | Frontend / dashboard |
 
-El detalle de cada nodo está en la página [P3 – Nodos IoT](P3-Nodos-IoT).
+El detalle de cada nodo está en la página [P2 – Nodos IoT](P2-Nodos-IoT).
 
 **Responsabilidades comunes de todos los miembros:** desarrollo de sus componentes en todas
 las capas, pruebas de sus componentes y documentación en la Wiki.
@@ -65,4 +65,4 @@ en una pantalla local, y el modo (ventilar o calefactar) se puede cambiar manual
 
 ## Prácticas
 - [P1 – Arquitectura Cloud con Node-RED](P1-Arquitectura-Cloud)
-- [P3 – Nodos IoT](P3-Nodos-IoT)
+- [P2 – Nodos IoT](P2-Nodos-IoT)
