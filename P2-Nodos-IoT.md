@@ -133,10 +133,11 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
 * **Control en lazo cerrado (Servo + Sensor Hall):** Al recibir la orden de cierre por MQTT, el servomotor avanza progresivamente **mientras el sensor Hall no confirme presencia magnética (`HIGH`)**. En el instante en que el imán alcanza el sensor (`LOW`), el firmware detiene el motor al momento para evitar sobreesfuerzos mecánicos y publica la confirmación hacia Node-RED.
 * **Pruebas en vivo:** Verificado el accionamiento bidireccional entre el **Dashboard 2.0 / Sinóptico SCADA** y la placa física (encendido de indicadores de luz/calefacción y monitorización del recorrido de apertura y cierre de ventana).
 
-### Pruebas de funcionamiento, conexión y comunicación. 
+### Pruebas de funcionamiento, conexión y comunicación.
+    Led amarillo, iluminación, led rojo calefacción. 
 <img width="800" height="500" alt="20261127_205613" src="https://github.com/user-attachments/assets/9cc6f80d-1361-435e-9c6f-91bd1c36f57c" />
 
-### El LED de la placa FireBeetle2 indica actividad de la ventana.
+### El Led verde de la placa FireBeetle2 indica actividad de la ventana.
 <img width="800" height="500" alt="20261127_205455" src="https://github.com/user-attachments/assets/7b4fc3ce-f7ca-41a0-b94f-f37d27d0859a" />
 
 ### Conexión con Node-RED
