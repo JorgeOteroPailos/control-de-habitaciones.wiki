@@ -103,6 +103,7 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
 **Código:** [carpeta](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/George/)
 ### Diseño en Fritzing
 <img width="600" height="400" alt="Nodo_George1" src="https://github.com/user-attachments/assets/9e0aefe0-508e-4ce6-bc12-886179786ed4" />
+
 * **Actuadores y sensores integrados:**
   * **Servomotor SG90** (accionamiento de ventana) conectado al pin PWM **`D2` (`GPIO 3`)** y alimentado a `5V` (`VCC`).
   * **Sensor de efecto Hall** (fin de carrera magnético de confirmación de cierre) conectado a **`D3` (`GPIO 38`)** con resistencia `INPUT_PULLUP` interna.
@@ -131,7 +132,11 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
 ### Montaje real
 * **Control en lazo cerrado (Servo + Sensor Hall):** Al recibir la orden de cierre por MQTT, el servomotor avanza progresivamente **mientras el sensor Hall no confirme presencia magnética (`HIGH`)**. En el instante en que el imán alcanza el sensor (`LOW`), el firmware detiene el motor al momento para evitar sobreesfuerzos mecánicos y publica la confirmación hacia Node-RED.
 * **Pruebas en vivo:** Verificado el accionamiento bidireccional entre el **Dashboard 2.0 / Sinóptico SCADA** y la placa física (encendido de indicadores de luz/calefacción y monitorización del recorrido de apertura y cierre de ventana).
+
+### Pruebas de funcionamiento conexión y comunicación 
 <img width="700" height="400" alt="20261127_205613" src="https://github.com/user-attachments/assets/9cc6f80d-1361-435e-9c6f-91bd1c36f57c" />
+
+
 <img width="700" height="400" alt="20261127_205455" src="https://github.com/user-attachments/assets/7b4fc3ce-f7ca-41a0-b94f-f37d27d0859a" />
 
 ### Conexión con Node-RED
