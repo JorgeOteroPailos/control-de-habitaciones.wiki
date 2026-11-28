@@ -99,23 +99,56 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
 ---
 
 ## Nodo 4 – Ventana
-**Responsable:** George Raynnier
-**Código:** [carpeta](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/George)
-
+**Responsable:** George Raynnier Cardozo M.
+**Código:** [carpeta](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/George/)
 ### Diseño en Fritzing
-<!-- Captura de la vista protoboard -->
+<img width="1938" height="1428" alt="Nodo_George1" src="https://github.com/user-attachments/assets/9e0aefe0-508e-4ce6-bc12-886179786ed4" />
+
+* **Microcontrolador:** DFRobot FireBeetle 2 ESP32-S3 (V1.0).
+<img width="1543" height="1200" alt="PinOut FIREBEETLE 2 ESP32S3" src="https://github.com/user-attachments/assets/b38f014d-4426-4e12-9333-2b9b5a8e9f94" />
+
+* **Actuadores y sensores integrados:**
+  * **Servomotor SG90** (accionamiento de ventana) conectado al pin PWM **`D2` (`GPIO 3`)** y alimentado a `5V` (`VCC`).
+  * **Sensor de efecto Hall** (fin de carrera magnético de confirmación de cierre) conectado a **`D3` (`GPIO 38`)** con resistencia `INPUT_PULLUP` interna.
+  * **LEDs de modelado / carga:** LED indicador de luz de habitación en **`D5` (`GPIO 7`)** y LED indicador de calefacción en **`D6` (`GPIO 16`)**, más el **LED azul integrado (`D13` / `GPIO 21`)** como monitor de actividad del motor en tiempo real.
+* **Arquitectura modular del firmware:** Implementado mediante directivas de preprocesador (`#define USAR_...`) y máquina de estados no bloqueante (`millis()`), permitiendo activar o desincorporar sensores y actuadores individualmente sin detener el bucle MQTT ni afectar al resto de módulos.
 
 ### Esquemático
-<!-- Captura de la vista esquemático -->
+<img width="1380" height="1346" alt="Esquematico_Nodo_George1" src="https://github.com/user-attachments/assets/540e1347-3042-485b-8286-4b62eee655bf" />
+
+| Componente | Pin del componente | Pin FireBeetle 2 ESP32-S3 | Configuración / Notas |
+| :--- | :--- | :---: | :--- |
+| **Servomotor SG90** | Señal PWM (Naranja) | **`D2` (`GPIO 3`)** | PWM 50 Hz (`ESP32Servo`), `VCC` a `5V`, `GND` común |
+| **Sensor Efecto Hall** | Señal Digital (`DO`) | **`D3` (`GPIO 38`)** | `INPUT_PULLUP` (`LOW` = imán detectado / ventana cerrada) |
+| **Luz habitación (LED)** | Ánodo (`+`) | **`D5` (`GPIO 7`)** | Salida digital (`OUTPUT`) con resistencia de `220 Ω` a `GND` |
+| **Calefacción (LED)** | Ánodo (`+`) | **`D6` (`GPIO 16`)** | Salida digital (`OUTPUT`) con resistencia de `220 Ω` a `GND` |
+| **LED Estado Integrado** | LED azul placa | **`D13` (`GPIO 21`)** | Parpadea durante el recorrido del servo; fijo en `ABIERTA` |
 
 ### PCB
-<!-- Captura de la vista PCB -->
+<img width="1278" height="1322" alt="PCB_Nodo_George" src="https://github.com/user-attachments/assets/2547e9e2-135d-47bf-8efd-8f4f05db8923" />
+
+* Montaje prototipo en **protoboard** sobre la placa **DFRobot FireBeetle 2 ESP32-S3** con resistencias limitadoras de `220 Ω` para las etapas de salida y bus común de alimentación (`3V3`, `5V` y `GND`), listo para migración a placa perforada o PCB dedicada.
 
 ### Montaje real
-<!-- Fotos del nodo montado -->
-
+* **Control en lazo cerrado (Servo + Sensor Hall):** Al recibir la orden de cierre por MQTT, el servomotor avanza progresivamente **mientras el sensor Hall no confirme presencia magnética (`HIGH`)**. En el instante en que el imán alcanza el sensor (`LOW`), el firmware detiene el motor al momento para evitar sobreesfuerzos mecánicos y publica la confirmación hacia Node-RED.
+* **Pruebas en vivo:** Verificado el accionamiento bidireccional entre el **Dashboard 2.0 / Sinóptico SCADA** y la placa física (encendido de indicadores de luz/calefacción y monitorización del recorrido de apertura y cierre de ventana).
+<img width="3413" height="3000" alt="20261127_205613" src="https://github.com/user-attachments/assets/9cc6f80d-1361-435e-9c6f-91bd1c36f57c" />
+<img width="3481" height="3000" alt="20261127_205455" src="https://github.com/user-attachments/assets/7b4fc3ce-f7ca-41a0-b94f-f37d27d0859a" />
 ### Conexión con Node-RED
-<!-- Topics MQTT que usa y captura del nodo Debug recibiendo/enviando datos -->
+* **Bróker MQTT:** `test.mosquitto.org` (Puerto `1883`).
+* **Suscripción (Órdenes desde Dashboard / Sinóptico SCADA):**
+  * **Tópico:** `roomsenseg3/hab1/actuadores` *(configurable para `hab1`–`hab5` mediante la constante `HABITACION`)*.
+  * **Payload JSON recibido:**
+    ```json
+    { "habitacion": "hab1", "actuador": "ventana", "valor": "ABIERTA" }
+    ```
+    *(También procesa `"actuador": "luz"` y `"actuador": "clima"` con valores `"ON"` / `"OFF"`).*
+* **Publicación (Telemetría y confirmación de estado real):**
+  * **Tópico:** `roomsenseg3/hab1/sensores`
+  * **Payload JSON enviado cada 5 s y ante cambios de estado:**
+    ```json
+    { "habitacion": "hab1", "ventana": "CERRADA", "angulo": 0, "luz": "ON", "calefaccion": "OFF" }
+    ```
 
 ---
 
