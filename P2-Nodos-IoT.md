@@ -67,7 +67,7 @@ que recibe de Node-RED.
 
 ### Diseño en Fritzing
 
-<img width="1939" height="1095" alt="Nodo2Proto" src="https://github.com/user-attachments/assets/3c68f643-1e9c-4ca6-affc-fb6a39b6487e" />
+<img width="1939" alt="Nodo2Proto" src="https://github.com/user-attachments/assets/3c68f643-1e9c-4ca6-affc-fb6a39b6487e" />
 
 | Componente | Pin del componente | Pin de la placa | Notas |
 |---|---|---|---|
@@ -83,11 +83,11 @@ que recibe de Node-RED.
 > montaje final.
 
 ### Esquemático
-<img width="1401" height="1046" alt="Nodo2esquematico" src="https://github.com/user-attachments/assets/45cc3008-c293-48d5-8085-8b1654d1efb3" />
+<img width="1401" alt="Nodo2esquematico" src="https://github.com/user-attachments/assets/45cc3008-c293-48d5-8085-8b1654d1efb3" />
 
 
 ### PCB
-<img width="900" height="724" alt="Nodo2PCB" src="https://github.com/user-attachments/assets/fe31426b-e244-425c-8dad-9371a9e1949d" />
+<img width="900" alt="Nodo2PCB" src="https://github.com/user-attachments/assets/fe31426b-e244-425c-8dad-9371a9e1949d" />
 
 
 Placa de dos caras: las pistas en naranja van por la cara superior y las amarillas por la inferior.
@@ -120,21 +120,21 @@ el nodo solo atiende las que tienen `"actuador": "luz"`.
 
 **Publicación de la presencia:** monitor serie del nodo y mensaje recibido en el nodo Debug de Node-RED.
 
-<img width="767" height="90" alt="monitorSerial" src="https://github.com/user-attachments/assets/db7cb478-272d-4fc7-89ea-0571965d5174" />
+<img width="767" alt="monitorSerial" src="https://github.com/user-attachments/assets/db7cb478-272d-4fc7-89ea-0571965d5174" />
 
 
-<img width="574" height="233" alt="debug" src="https://github.com/user-attachments/assets/b403398a-a8df-4cf3-959f-82531917df66" />
+<img width="574" alt="debug" src="https://github.com/user-attachments/assets/b403398a-a8df-4cf3-959f-82531917df66" />
 
 
 **Control de la luz desde el dashboard:** al activar *Luz habitación* en el panel *Control de
 Actuadores* (Habitación 1), el nodo recibe la orden y enciende la luz.
 
-<img width="1915" height="363" alt="PrenderLuz" src="https://github.com/user-attachments/assets/131a4f96-cdd1-46d0-8604-00c9bad8aded" />
+<img width="1915" alt="PrenderLuz" src="https://github.com/user-attachments/assets/131a4f96-cdd1-46d0-8604-00c9bad8aded" />
 
 
 **Apagado de la luz:**
 
-<img width="1919" height="367" alt="Apagarluz" src="https://github.com/user-attachments/assets/13218b71-3c56-4da6-833e-de962452aefd" />
+<img width="1919" alt="Apagarluz" src="https://github.com/user-attachments/assets/13218b71-3c56-4da6-833e-de962452aefd" />
 
 
 ### Encendido automático por presencia
@@ -148,7 +148,7 @@ Un nodo `inject` comprueba el tiempo cada 30 s, para que la luz se apague aunque
 publicar. La lógica escucha también el topic de actuadores, así sabe si la luz está encendida
 aunque se haya encendido desde el dashboard.
 
-<img width="899" height="294" alt="LogicaNodeRed" src="https://github.com/user-attachments/assets/672f61b1-372e-4457-9408-1ae5a4b8221a" />
+<img width="899" alt="LogicaNodeRed" src="https://github.com/user-attachments/assets/672f61b1-372e-4457-9408-1ae5a4b8221a" />
 
 ---
 
