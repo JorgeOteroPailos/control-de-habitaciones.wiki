@@ -60,20 +60,95 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
 **Responsable:** Federico Mahy
 **Código:** [carpeta](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Federico%20Mahy)
 
+
+Nodo de la **habitación 1** que detecta la presencia con un sensor PIR y controla la luz de la
+habitación. No toma decisiones por sí mismo: publica la presencia y ejecuta las órdenes de luz
+que recibe de Node-RED.
+
 ### Diseño en Fritzing
-<!-- Captura de la vista protoboard -->
+
+<img width="1939" height="1095" alt="Nodo2Proto" src="https://github.com/user-attachments/assets/3c68f643-1e9c-4ca6-affc-fb6a39b6487e" />
+
+| Componente | Pin del componente | Pin de la placa | Notas |
+|---|---|---|---|
+| Sensor PIR | VDD | VIN (5 V) | Alimentado desde la entrada de alimentación externa |
+| Sensor PIR | SIG | GPIO 17 | Entrada digital: `HIGH` = presencia detectada |
+| Sensor PIR | GND | GND | GND común |
+| Módulo LED (luz de la habitación) | S | GPIO 16 | Salida digital; el módulo incluye su propio transistor y resistencias |
+| Módulo LED (luz de la habitación) | + / − | VIN / GND | |
+| Conector de alimentación | + / − | VIN / GND | Alimentación externa del nodo |
+
+> En Fritzing se ha usado el modelo **FireBeetle ESP32-E** facilitado en la asignatura. La placa
+> real es una **FireBeetle 2 ESP32-S3**, por lo que la numeración de los pines se ajustará en el
+> montaje final.
 
 ### Esquemático
-<!-- Captura de la vista esquemático -->
+<img width="1401" height="1046" alt="Nodo2esquematico" src="https://github.com/user-attachments/assets/45cc3008-c293-48d5-8085-8b1654d1efb3" />
+
 
 ### PCB
-<!-- Captura de la vista PCB -->
+<img width="900" height="724" alt="Nodo2PCB" src="https://github.com/user-attachments/assets/fe31426b-e244-425c-8dad-9371a9e1949d" />
+
+
+Placa de dos caras: las pistas en naranja van por la cara superior y las amarillas por la inferior.
 
 ### Montaje real
-<!-- Fotos del nodo montado -->
+Pendiente de recibir los componentes. Mientras tanto, el nodo funciona en **modo simulación**
+sobre la FireBeetle 2 ESP32-S3: la presencia alterna cada minuto entre `false` y `true`, y la luz
+escribe por el monitor serie la acción que realizaría.
+
+### Firmware
+El código está organizado para que sea fácil pasar de la simulación al hardware real:
+
+- **Configuración** al principio del archivo: WiFi, broker, habitación y pines. Los topics se
+  generan a partir de la habitación, así que el mismo código vale para cualquier habitación.
+- **`#define SIMULAR`**: con `1` simula el PIR y la luz; con `0` usa los componentes reales.
+  Solo cambian las funciones `leerPresencia()` y `aplicarLuz()`.
+- **`setup()`**: inicia el monitor serie y los periféricos, y se conecta a la WiFi y al broker.
+- **`loop()`**: comprueba la conexión y, si se ha perdido, reintenta cada 5 s sin bloquear el
+  programa. Si todo va bien, publica la presencia cada 5 s y aplica al momento las órdenes de
+  luz recibidas.
 
 ### Conexión con Node-RED
-<!-- Topics MQTT que usa y captura del nodo Debug recibiendo/enviando datos -->
+| | Topic | Payload |
+|---|---|---|
+| **Publica** (cada 5 s) | `roomsenseg3/hab1/sensores` | `{"habitacion":"hab1","presencia":true}` |
+| **Se suscribe** | `roomsenseg3/hab1/actuadores` | `{"habitacion":"hab1","actuador":"luz","valor":"ON"}` / `"OFF"` |
+
+Por el topic de actuadores llegan también las órdenes de ventana y calefacción de la habitación 1;
+el nodo solo atiende las que tienen `"actuador": "luz"`.
+
+**Publicación de la presencia:** monitor serie del nodo y mensaje recibido en el nodo Debug de Node-RED.
+
+<img width="767" height="90" alt="monitorSerial" src="https://github.com/user-attachments/assets/db7cb478-272d-4fc7-89ea-0571965d5174" />
+
+
+<img width="574" height="233" alt="debug" src="https://github.com/user-attachments/assets/b403398a-a8df-4cf3-959f-82531917df66" />
+
+
+**Control de la luz desde el dashboard:** al activar *Luz habitación* en el panel *Control de
+Actuadores* (Habitación 1), el nodo recibe la orden y enciende la luz.
+
+<img width="1915" height="363" alt="PrenderLuz" src="https://github.com/user-attachments/assets/131a4f96-cdd1-46d0-8604-00c9bad8aded" />
+
+
+**Apagado de la luz:**
+
+<img width="1919" height="367" alt="Apagarluz" src="https://github.com/user-attachments/assets/13218b71-3c56-4da6-833e-de962452aefd" />
+
+
+### Encendido automático por presencia
+En Node-RED, la pestaña **Lógica hab1** controla la luz automáticamente:
+
+- **Enciende** la luz cuando la habitación pasa de estar vacía a tener a alguien.
+- **Apaga** la luz cuando pasan **10 minutos** sin detectar a nadie.
+- Si alguien enciende la luz a mano desde el dashboard, los 10 minutos cuentan desde ese momento.
+
+Un nodo `inject` comprueba el tiempo cada 30 s, para que la luz se apague aunque el nodo deje de
+publicar. La lógica escucha también el topic de actuadores, así sabe si la luz está encendida
+aunque se haya encendido desde el dashboard.
+
+<img width="899" height="294" alt="LogicaNodeRed" src="https://github.com/user-attachments/assets/672f61b1-372e-4457-9408-1ae5a4b8221a" />
 
 ---
 
