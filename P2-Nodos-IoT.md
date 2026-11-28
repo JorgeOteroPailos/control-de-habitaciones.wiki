@@ -105,7 +105,7 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
 <img width="600" height="400" alt="Nodo_George1" src="https://github.com/user-attachments/assets/9e0aefe0-508e-4ce6-bc12-886179786ed4" />
 
 * **Microcontrolador:** DFRobot FireBeetle 2 ESP32-S3 (V1.0).
-<img width="1543" height="1200" alt="PinOut FIREBEETLE 2 ESP32S3" src="https://github.com/user-attachments/assets/b38f014d-4426-4e12-9333-2b9b5a8e9f94" />
+<img width="400" height="400" alt="PinOut FIREBEETLE 2 ESP32S3" src="https://github.com/user-attachments/assets/b38f014d-4426-4e12-9333-2b9b5a8e9f94" />
 
 * **Actuadores y sensores integrados:**
   * **Servomotor SG90** (accionamiento de ventana) conectado al pin PWM **`D2` (`GPIO 3`)** y alimentado a `5V` (`VCC`).
@@ -114,7 +114,7 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
 * **Arquitectura modular del firmware:** Implementado mediante directivas de preprocesador (`#define USAR_...`) y máquina de estados no bloqueante (`millis()`), permitiendo activar o desincorporar sensores y actuadores individualmente sin detener el bucle MQTT ni afectar al resto de módulos.
 
 ### Esquemático
-<img width="600" height="400" alt="Esquematico_Nodo_George1" src="https://github.com/user-attachments/assets/540e1347-3042-485b-8286-4b62eee655bf" />
+<img width="600" height="500" alt="Esquematico_Nodo_George1" src="https://github.com/user-attachments/assets/540e1347-3042-485b-8286-4b62eee655bf" />
 
 | Componente | Pin del componente | Pin FireBeetle 2 ESP32-S3 | Configuración / Notas |
 | :--- | :--- | :---: | :--- |
@@ -125,15 +125,16 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
 | **LED Estado Integrado** | LED azul placa | **`D13` (`GPIO 21`)** | Parpadea durante el recorrido del servo; fijo en `ABIERTA` |
 
 ### PCB
-<img width="600" height="400" alt="PCB_Nodo_George" src="https://github.com/user-attachments/assets/2547e9e2-135d-47bf-8efd-8f4f05db8923" />
+<img width="600" height="500" alt="PCB_Nodo_George" src="https://github.com/user-attachments/assets/2547e9e2-135d-47bf-8efd-8f4f05db8923" />
 
 * Montaje prototipo en **protoboard** sobre la placa **DFRobot FireBeetle 2 ESP32-S3** con resistencias limitadoras de `220 Ω` para las etapas de salida y bus común de alimentación (`3V3`, `5V` y `GND`), listo para migración a placa perforada o PCB dedicada.
 
 ### Montaje real
 * **Control en lazo cerrado (Servo + Sensor Hall):** Al recibir la orden de cierre por MQTT, el servomotor avanza progresivamente **mientras el sensor Hall no confirme presencia magnética (`HIGH`)**. En el instante en que el imán alcanza el sensor (`LOW`), el firmware detiene el motor al momento para evitar sobreesfuerzos mecánicos y publica la confirmación hacia Node-RED.
 * **Pruebas en vivo:** Verificado el accionamiento bidireccional entre el **Dashboard 2.0 / Sinóptico SCADA** y la placa física (encendido de indicadores de luz/calefacción y monitorización del recorrido de apertura y cierre de ventana).
-<img width="600" height="400" alt="20261127_205613" src="https://github.com/user-attachments/assets/9cc6f80d-1361-435e-9c6f-91bd1c36f57c" />
-<img width="600" height="400" alt="20261127_205455" src="https://github.com/user-attachments/assets/7b4fc3ce-f7ca-41a0-b94f-f37d27d0859a" />
+<img width="700" height="400" alt="20261127_205613" src="https://github.com/user-attachments/assets/9cc6f80d-1361-435e-9c6f-91bd1c36f57c" />
+<img width="700" height="400" alt="20261127_205455" src="https://github.com/user-attachments/assets/7b4fc3ce-f7ca-41a0-b94f-f37d27d0859a" />
+
 ### Conexión con Node-RED
 * **Bróker MQTT:** `test.mosquitto.org` (Puerto `1883`).
 * **Suscripción (Órdenes desde Dashboard / Sinóptico SCADA):**
