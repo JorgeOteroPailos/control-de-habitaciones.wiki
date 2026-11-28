@@ -134,10 +134,10 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
 * **Pruebas en vivo:** Verificado el accionamiento bidireccional entre el **Dashboard 2.0 / Sinóptico SCADA** y la placa física (encendido de indicadores de luz/calefacción y monitorización del recorrido de apertura y cierre de ventana).
 
 ### Pruebas de funcionamiento conexión y comunicación 
-<img width="700" height="400" alt="20261127_205613" src="https://github.com/user-attachments/assets/9cc6f80d-1361-435e-9c6f-91bd1c36f57c" />
+<img width="800" height="500" alt="20261127_205613" src="https://github.com/user-attachments/assets/9cc6f80d-1361-435e-9c6f-91bd1c36f57c" />
 
-
-<img width="700" height="400" alt="20261127_205455" src="https://github.com/user-attachments/assets/7b4fc3ce-f7ca-41a0-b94f-f37d27d0859a" />
+### El LED de la placa FireBeetle2 indica actividad de la ventana
+<img width="800" height="500" alt="20261127_205455" src="https://github.com/user-attachments/assets/7b4fc3ce-f7ca-41a0-b94f-f37d27d0859a" />
 
 ### Conexión con Node-RED
 * **Bróker MQTT:** `test.mosquitto.org` (Puerto `1883`).
@@ -154,7 +154,7 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
     ```json
     { "habitacion": "hab1", "ventana": "CERRADA", "angulo": 0, "luz": "ON", "calefaccion": "OFF" }
     ```
-
+### Nota: **Código de programación del Nodo** [carpeta George/hardware](https://github.com)
 ---
 
 ## Nodo 5 – Calefacción y modo
