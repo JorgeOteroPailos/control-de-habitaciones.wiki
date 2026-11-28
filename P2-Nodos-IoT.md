@@ -211,21 +211,19 @@ aunque se haya encendido desde el dashboard.
 
 ### Montaje real (La salida del servo SG90 y entrada del sensor Hall simuladas por falta de componentes)
 * **Control en lazo cerrado (Servo + Sensor Hall):** Al recibir la orden de cierre por MQTT, el servomotor avanza progresivamente **mientras el sensor Hall no confirme presencia magnética (`HIGH`)**. En el instante en que el imán alcanza el sensor (`LOW`), el firmware detiene el motor al momento para evitar sobreesfuerzos mecánicos y publica la confirmación hacia Node-RED.
-* **Pruebas en vivo:** Verificado el accionamiento bidireccional entre el **Dashboard 2.0 / Sinóptico SCADA** y la placa física (encendido de indicadores de luz/calefacción y monitorización del recorrido de apertura y cierre de ventana).
-
-https://github.com/user-attachments/assets/96306f33-3ad1-4a21-9e67-a8c8cc72c191
+* **Pruebas en vivo:** Verificado el accionamiento bidireccional entre el **Dashboard 2.0 y la placa física (encendido de indicadores de luz/calefacción y monitorización del recorrido de apertura y cierre de ventana).
 
 
 ### Pruebas de funcionamiento, conexión y comunicación.
-    Led amarillo iluminación, led rojo sobre el protoboard calefacción. 
-<img width="800" height="500" alt="20261127_205613" src="https://github.com/user-attachments/assets/9cc6f80d-1361-435e-9c6f-91bd1c36f57c" />
+    Led amarillo iluminación, led rojo sobre el protoboard calefacción.( Se pueden desincorporar estas señales, es solo para prueba de bidireccionalidad) 
+
 
     El Led verde de la placa FireBeetle2 indica actividad del servo (apertura y cierre de ventana).
-<img width="800" height="500" alt="20261127_205455" src="https://github.com/user-attachments/assets/7b4fc3ce-f7ca-41a0-b94f-f37d27d0859a" />
+
 
 ### Conexión con Node-RED
 * **Bróker MQTT:** `test.mosquitto.org` (Puerto `1883`).
-* **Suscripción (Órdenes desde Dashboard / Sinóptico SCADA):**
+* **Suscripción (Órdenes desde Dashboard):**
   * **Tópico:** `roomsenseg3/hab1/actuadores` *(configurable para `hab1`–`hab5` mediante la constante `HABITACION`)*.
   * **Payload JSON recibido:**
     ```json
