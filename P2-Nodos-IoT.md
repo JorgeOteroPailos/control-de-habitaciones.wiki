@@ -156,28 +156,124 @@ aunque se haya encendido desde el dashboard.
 <img width="899" alt="LogicaNodeRed" src="https://github.com/user-attachments/assets/672f61b1-372e-4457-9408-1ae5a4b8221a" />
 
 ---
-
 ## Nodo 3 – Calidad del aire y luz
-**Responsable:** 
-**Código:** [carpeta](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/)
+**Responsable:** Jorge Otero Pailos
+**Código:** [Jorge/firmware](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Jorge/firmware) · Fritzing: [Jorge/fritzing](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Jorge/fritzing)
+
+Nodo de la **habitación 2** que mide la calidad del aire (CO₂, temperatura y humedad) y la luz
+ambiente, y publica las lecturas por MQTT. Es un nodo **solo de sensores**: no tiene actuadores
+ni recibe órdenes. Las decisiones que dependen de estos datos, como ventilar cuando sube el CO₂
+o encender la luz cuando está oscuro, se toman en Node-RED.
 
 ### Diseño en Fritzing
-<img width="1755" height="1045" alt="protoboard" src="https://github.com/user-attachments/assets/f3c52381-5f89-46ba-81a2-c5b12374d7e0" />
 
+<img width="900" alt="protoboard" src="https://github.com/user-attachments/assets/f3c52381-5f89-46ba-81a2-c5b12374d7e0" />
+
+Los dos sensores se comunican con la placa por **I²C**, un bus de dos líneas (SDA para los datos
+y SCL para el reloj) que pueden compartir varios dispositivos. Cada sensor responde a su propia
+dirección: **0x61** el SCD30 y **0x23** el BH1750, así que basta con conectar los dos a las
+mismas líneas.
+
+| Componente | Pin del componente | Pin de la placa | Notas |
+|---|---|---|---|
+| SCD30 | VDD | VIN (5 V) | Ver nota sobre la alimentación |
+| SCD30 | GND | GND | GND común |
+| SCD30 | TX/SCL | SCL (GPIO 2) | Bus I²C |
+| SCD30 | RX/SDA | SDA (GPIO 1) | Bus I²C |
+| SCD30 | SEL, RDY, PWM | — | Sin conectar (SEL al aire = modo I²C) |
+| BH1750 | VCC | 3V3 | |
+| BH1750 | GND | GND | GND común |
+| BH1750 | SCL | SCL (GPIO 2) | Bus I²C |
+| BH1750 | SDA | SDA (GPIO 1) | Bus I²C |
+| BH1750 | ADDR | — | Sin conectar (dirección 0x23) |
+
+> En Fritzing se ha usado el modelo **FireBeetle ESP32-E** facilitado en la asignatura. La placa
+> real es una **FireBeetle 2 ESP32-S3**, en la que el I²C está en **GPIO 1 (SDA)** y **GPIO 2 (SCL)**.
+
+**Alimentación del SCD30.** El sensor admite de 3,3 a 5,5 V, pero a 3,3 V trabaja en el límite
+inferior de su rango. Su lámpara de infrarrojos tiene picos de consumo y, sumados a la caída de
+tensión en los contactos de la protoboard, hacían que se bloqueara y dejara la línea SCL a 0, lo
+que inutilizaba todo el bus (tampoco respondía el BH1750). Alimentado a 5 V desde VIN funciona de
+forma estable; sus líneas I²C siguen trabajando a 3,3 V, así que es compatible con la ESP32.
 
 ### Esquemático
-<img width="817" height="1122" alt="esquematico" src="https://github.com/user-attachments/assets/32c65429-6114-4af1-a616-7ed76ace9bce" />
+
+<img width="600" alt="esquematico" src="https://github.com/user-attachments/assets/32c65429-6114-4af1-a616-7ed76ace9bce" />
+
+Las dos líneas del bus I²C (SDA y SCL) son comunes a los dos sensores. El SCD30 toma la
+alimentación de VIN (5 V) y el BH1750 de 3V3; todos comparten la misma GND.
 
 ### PCB
-<img width="1755" height="1045" alt="protoboard" src="https://github.com/user-attachments/assets/ba7aca1d-1b75-40e4-87de-64beedd97c87" />
+
+<img width="900" height="837" alt="pcb" src="https://github.com/user-attachments/assets/0126b2f4-10ed-42d7-9e8a-dee8b9e4b0a8" />
+
+
+Placa de dos caras con las pistas separadas según la comprobación de reglas de diseño (DRC) de
+Fritzing, que no da errores.
 
 ### Montaje real
-<img width="1530" height="2040" alt="montaje" src="https://github.com/user-attachments/assets/d573178f-7461-4f3e-9cc5-153aa14bd883" />
+
+<img width="2040" height="1530" alt="montaje" src="https://github.com/user-attachments/assets/e8ef02be-46b3-46d9-ad9d-5ae9956f6d7a" />
+
+
+El nodo está montado en protoboard con los **sensores reales** sobre la **FireBeetle 2 ESP32-S3**;
+no hay ninguna parte simulada. Arriba está el SCD30, en el centro el BH1750 y abajo la placa,
+alimentada por USB.
+
+Para comprobar el cableado se usó un **escáner I²C** (incluido en
+[`Jorge/firmware/i2c_scanner`](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Jorge/firmware/i2c_scanner)),
+que recorre todas las direcciones del bus y muestra las que responden: con el montaje correcto
+aparecen 0x23 (BH1750), 0x61 (SCD30) y 0x36 (chip de alimentación de la propia placa). Además
+avisa si SDA o SCL se quedan a 0, que es lo que permitió detectar el problema de alimentación
+del SCD30.
+
+### Firmware
+
+Los drivers de los dos sensores parten de los de la asignatura *Sistemas Encaixados*, adaptados
+de ESP-IDF a la librería `Wire` de Arduino. El MQTT usa las librerías **PubSubClient** y
+**ArduinoJson**.
+
+- **`setup()`**: inicia el bus I²C a 50 kHz (el SCD30 admite como máximo 100 kHz), configura los
+  dos sensores (el SCD30 en medida continua cada 2 s) y se conecta a la WiFi y al broker.
+- **Lectura** cada 2,5 s. El SCD30 acompaña cada dato de un código de comprobación (CRC); si no
+  coincide, la lectura se descarta.
+- **Publicación** cada 10 s. Si un sensor deja de responder, su campo no se envía, para no
+  publicar datos falsos; si el SCD30 lleva más de 15 s sin dar una medida nueva, sus valores se
+  dejan de enviar. El BH1750 se vuelve a inicializar solo si se desconecta y reconecta.
+- **`loop()`**: si se pierde la conexión con el broker, reintenta cada 5 s sin bloquear el
+  programa; la WiFi se reconecta sola.
+- Las credenciales de la WiFi van en `secrets.h`, que no se sube al repositorio. Hay una plantilla
+  en `secrets.h.example`.
+
+**Monitor serie del nodo:**
+
+```
+[MQTT] conectando a test.mosquitto.org como roomsenseg3-hab2-188534... OK
+[MQTT] -> roomsenseg3/hab2/sensores {"habitacion":"hab2","nodo":"scd30_bh1750","temperatura":24.2,"humedad":58.8,"co2":1184,"luz":48}
+[MQTT] -> roomsenseg3/hab2/sensores {"habitacion":"hab2","nodo":"scd30_bh1750","temperatura":24.2,"humedad":59.1,"co2":1209,"luz":50}
+[MQTT] -> roomsenseg3/hab2/sensores {"habitacion":"hab2","nodo":"scd30_bh1750","temperatura":24.2,"humedad":59.3,"co2":1210,"luz":50}
+```
 
 ### Conexión con Node-RED
-<img width="1849" height="958" alt="debug_nodered" src="https://github.com/user-attachments/assets/ad9ca4bf-1926-472e-a7d1-479a1d61a111" />
 
----
+| | Topic | Payload |
+|---|---|---|
+| **Publica** (cada 10 s) | `roomsenseg3/hab2/sensores` | `{"habitacion":"hab2","nodo":"scd30_bh1750","temperatura":24.2,"humedad":58.8,"co2":1476,"luz":48}` |
+
+**Bróker MQTT:** `test.mosquitto.org` (puerto `1883`). El campo `nodo` identifica qué nodo envía
+el mensaje, ya que en una misma habitación pueden publicar varios.
+
+El nodo usa las mismas claves que el resto del sistema (`temperatura`, `humedad`, `co2`, `luz`),
+así que el dashboard muestra sus datos en los indicadores de la habitación 2 sin cambiar nada.
+En Node-RED, los mensajes entran por el nodo **Recibir sensores** (suscrito a
+`roomsenseg3/+/sensores`) de la pestaña *P1 - Sensores virtuales*; el nodo **Por habitación**
+los envía a **Extraer hab2**, que alimenta los indicadores y las gráficas del dashboard.
+
+**Mensajes recibidos en el nodo Debug *Datos recibidos*:** llega uno cada 10 s con las lecturas
+reales del nodo. Para la captura se desactivó el simulador de habitaciones (nodo *Cada 5 s*),
+que también publica datos de prueba en la habitación 2.
+
+<img width="1849" alt="debug_nodered" src="https://github.com/user-attachments/assets/ad9ca4bf-1926-472e-a7d1-479a1d61a111" />
 
 ## Nodo 4 – Ventana
 **Responsable:** George Raynnier Cardozo M.
