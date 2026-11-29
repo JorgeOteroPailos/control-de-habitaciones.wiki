@@ -36,25 +36,120 @@ El código de cada nodo está en la carpeta de su responsable en el repositorio.
 ---
 
 ## Nodo 1 – Pantalla
-**Responsable:** 
-**Código:** [carpeta](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/)
+**Responsable:** Manuel Estévez
+**Código:** [Manuel/nodo1_pantalla](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Manuel/nodo1_pantalla) · Fritzing: [Manuel/fritzing](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Manuel/fritzing) · Flujos de Node-RED: pestaña *P2 Nodo 1 Pantalla* en [datos_nodered/flows.json](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/datos_nodered/flows.json)
+
+Nodo de la **habitación 1** con la pantalla local del sistema. Es un nodo **solo de actuadores**:
+no toma decisiones, muestra el texto que le envía Node-RED y publica su estado para confirmar
+lo que está mostrando.
+
+### Componentes
+- **Pantalla LCD 0802** del kit (Project 47): 8 columnas × 2 filas, interfaz paralela de 16 pines, alimentación a 5 V.
+- **Potenciómetro** del kit: ajusta el contraste de la pantalla (pin V0).
+
+La pantalla se controla en **modo de 4 bits**: solo se usan RS, E y DB4–DB7, y RW va a GND porque
+la pantalla únicamente recibe datos. Así, aunque la LCD funcione a 5 V, nunca envía señales al
+ESP32 (3,3 V), y el controlador de la pantalla reconoce 3,3 V como nivel alto.
 
 ### Diseño en Fritzing
-<!-- Captura de la vista protoboard -->
+<img width="3059" height="1387" alt="nodo1_pantalla_breadboard" src="https://github.com/user-attachments/assets/c4693d1a-e23b-424a-92c6-958f55a7dfb3" />
 
 ### Esquemático
-<!-- Captura de la vista esquemático -->
+<img width="1423" height="838" alt="nodo1_pantalla_esquematico" src="https://github.com/user-attachments/assets/d55f3ebe-301a-480f-ad1c-4d0fdb0bb5fb" />
 
 ### PCB
-<!-- Captura de la vista PCB -->
+<img width="1339" height="1320" alt="nodo1_pantalla_pcb" src="https://github.com/user-attachments/assets/285acc5f-bee8-45f3-b645-6f6e37a18afa" />
+
+Placa de dos caras (pistas naranjas en la cara superior y amarillas en la inferior), sin errores
+en la comprobación de reglas de diseño (DRC) de Fritzing.
+
+### Conexiones
+En Fritzing se ha usado el modelo **FireBeetle ESP32-E** facilitado en la asignatura. La placa
+real es una **FireBeetle 2 ESP32-S3**, por lo que el firmware usa los pines de la última columna:
+
+| Pin LCD | Función | ESP32-E (Fritzing) | ESP32-S3 (montaje real) |
+|---|---|---|---|
+| 2, 15 | VDD, LED+ (5 V) | VIN | VCC |
+| 1, 5, 16 | VSS, RW, LED− (GND) | GND | GND |
+| 3 | V0 (contraste) | Pata central del potenciómetro | Pata central del potenciómetro |
+| 4 | RS | GPIO 25 | GPIO 38 (D3) |
+| 6 | E | GPIO 26 | GPIO 18 (D6) |
+| 11 | DB4 | GPIO 16 | GPIO 9 (D7) |
+| 12 | DB5 | GPIO 17 | GPIO 12 (D12) |
+| 13 | DB6 | GPIO 18 | GPIO 13 (D11) |
+| 14 | DB7 | GPIO 19 | GPIO 17 (SCK) |
+
+El potenciómetro va con sus patas laterales a 5 V y GND. En la ESP32-S3 se han evitado los GPIO
+19 y 20 (USB), 21 (LED de la placa), 47 (botón de la placa) y 1 y 2 (I²C).
 
 ### Montaje real
-<!-- Fotos del nodo montado -->
+Todavía no se dispone de la pantalla, por lo que, de acuerdo con el profesor, el nodo funciona en
+**modo simulación** sobre la placa real **FireBeetle 2 ESP32-S3**: en lugar de escribir en la LCD,
+muestra por el monitor serie las dos líneas de 8 caracteres que aparecerían en ella, entre barras
+`|` que marcan el ancho de la pantalla. La comunicación MQTT con Node-RED es real. Cuando llegue
+el hardware basta con poner `#define USAR_LCD_REAL 1`, y se añadirán aquí las fotos del montaje.
+
+### Firmware
+- **Configuración** al principio del archivo: WiFi, broker, topics, pines y tamaño de la pantalla.
+  Cambiar la habitación o los pines es cambiar una constante.
+- **`#define USAR_LCD_REAL`**: con `0` simula la pantalla por el monitor serie; con `1` usa la LCD
+  real. Solo cambian las funciones `pantallaInit()` y `pantallaMostrar()`.
+- **`callback()`**: recibe el texto, lo separa en dos líneas por el carácter `\n`, las recorta a
+  8 caracteres y las muestra.
+- **`publicarEstado()`**: cada 10 s, y cada vez que cambia el texto, publica un JSON con
+  `online`, `rssi`, `uptime_s` y el texto que se está mostrando.
+- **Last Will**: si el nodo se desconecta, el broker publica automáticamente `online: false`.
 
 ### Conexión con Node-RED
-<!-- Topics MQTT que usa y captura del nodo Debug recibiendo/enviando datos -->
+| | Topic | Payload |
+|---|---|---|
+| **Se suscribe** | `roomsenseg3/hab1/actuadores/pantalla` | Texto de las dos líneas separadas por `\n`, por ejemplo `"Hola\nManuel"` |
+| **Publica** (cada 10 s y al cambiar) | `roomsenseg3/nodos/pantalla/estado` | `{"nodo":"pantalla","online":true,"rssi":-51,"uptime_s":80,"texto":"Hola \| Manuel"}` |
 
----
+**Bróker MQTT:** `test.mosquitto.org` (puerto `1883`). Las órdenes se publican con *retain*, así
+que si el nodo se reinicia recibe al momento el último texto.
+
+Toda la parte de Node-RED del nodo está en la pestaña **P2 Nodo 1 Pantalla**:
+
+<img width="1404" height="852" alt="nodo1_flujo_paginas" src="https://github.com/user-attachments/assets/3ff62915-14de-47f7-8ab2-e2eadc4e9d52" />
+
+- **Estado pantalla → Debug estado pantalla:** recibe el estado que publica el nodo.
+- **Entrada mensaje pantalla → Formatear mensaje → Enviar a pantalla:** control manual desde el dashboard.
+- **Sensores hab2 → Paginas pantalla (datos hab2) → Enviar a pantalla:** muestra en la pantalla los datos de la habitación.
+
+**Publicación del estado:** monitor serie del nodo y mensaje recibido en el nodo Debug de Node-RED.
+
+<img width="1310" height="301" alt="Captura desde 2026-11-25 21-51-30" src="https://github.com/user-attachments/assets/3835e5c2-ce37-40ec-a942-2459f23e2e2b" />
+
+<img width="1707" height="967" alt="Captura desde 2026-11-25 21-51-55" src="https://github.com/user-attachments/assets/870f27b4-dcc1-4e97-85da-4a5f8f1fb515" />
+
+Al desconectar la placa, el broker publica el *Last Will* del nodo y Node-RED recibe `online: false`:
+
+<img width="798" height="441" alt="Captura desde 2026-11-25 21-53-08" src="https://github.com/user-attachments/assets/8c8415a4-5b96-4e65-8a38-7dee5900b55f" />
+
+### Control desde el dashboard
+En la tarjeta **Nodo 1 – Pantalla** del dashboard se escribe el mensaje, separando las dos líneas
+con `|`. El nodo *Formatear mensaje* lo convierte y lo publica en el topic de la pantalla.
+
+<img width="1919" height="946" alt="Cap5" src="https://github.com/user-attachments/assets/fa9d0eb8-f172-4ee5-8c9c-91f0913147ae" />
+
+El nodo recibe la orden y la muestra en la pantalla:
+
+<img width="820" height="366" alt="Cap7" src="https://github.com/user-attachments/assets/d28bc558-0756-4690-bbd2-df725b5737bb" />
+
+Y confirma por su topic de estado el texto que está mostrando:
+
+<img width="1697" height="905" alt="Cap4" src="https://github.com/user-attachments/assets/c8e861d5-b1fc-436a-801c-a5ee888c3cc0" />
+
+### Datos de la habitación en la pantalla
+Como en 8 columnas no caben todos los datos a la vez, Node-RED (nodo *Paginas pantalla*) envía
+una página distinta con cada lectura que llega de la habitación 2: temperatura, humedad, CO₂ y
+luz. Son los datos del nodo 3 (SCD30 + BH1750). La función guarda los últimos valores recibidos,
+así que funciona aunque cada nodo publique solo sus propios campos.
+
+<img width="1871" height="861" alt="nodo1_monitor_paginas" src="https://github.com/user-attachments/assets/532dfdd2-b6e4-49bb-98aa-2ce0250cd6c9" />
+
+
 
 ## Nodo 2 – Presencia e iluminación
 **Responsable:** Federico Mahy
