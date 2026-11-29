@@ -151,6 +151,7 @@ así que funciona aunque cada nodo publique solo sus propios campos.
 
 ---
 
+
 ## Nodo 2 – Presencia e iluminación
 **Responsable:** Federico Mahy
 **Código:** [Federico Mahy/nodo2Firmware](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Federico%20Mahy/nodo2Firmware) · Flujos de Node-RED: [datos_nodered/flows.json](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/datos_nodered/flows.json)
