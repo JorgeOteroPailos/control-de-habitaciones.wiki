@@ -162,19 +162,20 @@ aunque se haya encendido desde el dashboard.
 **Código:** [carpeta](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/)
 
 ### Diseño en Fritzing
-<!-- Captura de la vista protoboard -->
+<img width="1755" height="1045" alt="protoboard" src="https://github.com/user-attachments/assets/f3c52381-5f89-46ba-81a2-c5b12374d7e0" />
+
 
 ### Esquemático
-<!-- Captura de la vista esquemático -->
+<img width="817" height="1122" alt="esquematico" src="https://github.com/user-attachments/assets/32c65429-6114-4af1-a616-7ed76ace9bce" />
 
 ### PCB
-<!-- Captura de la vista PCB -->
+<img width="1755" height="1045" alt="protoboard" src="https://github.com/user-attachments/assets/ba7aca1d-1b75-40e4-87de-64beedd97c87" />
 
 ### Montaje real
-<!-- Fotos del nodo montado -->
+<img width="1530" height="2040" alt="montaje" src="https://github.com/user-attachments/assets/d573178f-7461-4f3e-9cc5-153aa14bd883" />
 
 ### Conexión con Node-RED
-<!-- Topics MQTT que usa y captura del nodo Debug recibiendo datos -->
+<img width="1849" height="958" alt="debug_nodered" src="https://github.com/user-attachments/assets/ad9ca4bf-1926-472e-a7d1-479a1d61a111" />
 
 ---
 
