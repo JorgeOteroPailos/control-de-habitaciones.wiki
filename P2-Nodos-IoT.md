@@ -52,13 +52,13 @@ la pantalla únicamente recibe datos. Así, aunque la LCD funcione a 5 V, nunca 
 ESP32 (3,3 V), y el controlador de la pantalla reconoce 3,3 V como nivel alto.
 
 ### Diseño en Fritzing
-<img width="3059" height="1387" alt="nodo1_pantalla_breadboard" src="https://github.com/user-attachments/assets/c4693d1a-e23b-424a-92c6-958f55a7dfb3" />
+<img width="3059" height="487" alt="nodo1_pantalla_breadboard" src="https://github.com/user-attachments/assets/c4693d1a-e23b-424a-92c6-958f55a7dfb3" />
 
 ### Esquemático
-<img width="1423" height="838" alt="nodo1_pantalla_esquematico" src="https://github.com/user-attachments/assets/d55f3ebe-301a-480f-ad1c-4d0fdb0bb5fb" />
+<img width="1423" height="438" alt="nodo1_pantalla_esquematico" src="https://github.com/user-attachments/assets/d55f3ebe-301a-480f-ad1c-4d0fdb0bb5fb" />
 
 ### PCB
-<img width="1339" height="1320" alt="nodo1_pantalla_pcb" src="https://github.com/user-attachments/assets/285acc5f-bee8-45f3-b645-6f6e37a18afa" />
+<img width="1339" height="720" alt="nodo1_pantalla_pcb" src="https://github.com/user-attachments/assets/285acc5f-bee8-45f3-b645-6f6e37a18afa" />
 
 Placa de dos caras (pistas naranjas en la cara superior y amarillas en la inferior), sin errores
 en la comprobación de reglas de diseño (DRC) de Fritzing.
