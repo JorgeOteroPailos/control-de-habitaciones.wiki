@@ -52,7 +52,7 @@ la pantalla únicamente recibe datos. Así, aunque la LCD funcione a 5 V, nunca 
 ESP32 (3,3 V), y el controlador de la pantalla reconoce 3,3 V como nivel alto.
 
 ### Diseño en Fritzing
-<img width="3059" height="487" alt="nodo1_pantalla_breadboard" src="https://github.com/user-attachments/assets/c4693d1a-e23b-424a-92c6-958f55a7dfb3" />
+<img width="900" alt="nodo1_pantalla_breadboard" src="https://github.com/user-attachments/assets/c4693d1a-e23b-424a-92c6-958f55a7dfb3" />
 
 ### Esquemático
 <img width="1423" height="438" alt="nodo1_pantalla_esquematico" src="https://github.com/user-attachments/assets/d55f3ebe-301a-480f-ad1c-4d0fdb0bb5fb" />
@@ -149,7 +149,7 @@ así que funciona aunque cada nodo publique solo sus propios campos.
 
 <img width="1871" height="861" alt="nodo1_monitor_paginas" src="https://github.com/user-attachments/assets/532dfdd2-b6e4-49bb-98aa-2ce0250cd6c9" />
 
-
+---
 
 ## Nodo 2 – Presencia e iluminación
 **Responsable:** Federico Mahy
