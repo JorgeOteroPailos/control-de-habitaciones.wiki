@@ -55,10 +55,10 @@ ESP32 (3,3 V), y el controlador de la pantalla reconoce 3,3 V como nivel alto.
 <img width="900" alt="nodo1_pantalla_breadboard" src="https://github.com/user-attachments/assets/c4693d1a-e23b-424a-92c6-958f55a7dfb3" />
 
 ### Esquemático
-<img width="1423" height="438" alt="nodo1_pantalla_esquematico" src="https://github.com/user-attachments/assets/d55f3ebe-301a-480f-ad1c-4d0fdb0bb5fb" />
+<img width="900" alt="nodo1_pantalla_esquematico" src="https://github.com/user-attachments/assets/d55f3ebe-301a-480f-ad1c-4d0fdb0bb5fb" />
 
 ### PCB
-<img width="1339" height="720" alt="nodo1_pantalla_pcb" src="https://github.com/user-attachments/assets/285acc5f-bee8-45f3-b645-6f6e37a18afa" />
+<img width="700" alt="nodo1_pantalla_pcb" src="https://github.com/user-attachments/assets/285acc5f-bee8-45f3-b645-6f6e37a18afa" />
 
 Placa de dos caras (pistas naranjas en la cara superior y amarillas en la inferior), sin errores
 en la comprobación de reglas de diseño (DRC) de Fritzing.
@@ -111,7 +111,7 @@ que si el nodo se reinicia recibe al momento el último texto.
 
 Toda la parte de Node-RED del nodo está en la pestaña **P2 Nodo 1 Pantalla**:
 
-<img width="1404" height="852" alt="nodo1_flujo_paginas" src="https://github.com/user-attachments/assets/3ff62915-14de-47f7-8ab2-e2eadc4e9d52" />
+<img width="700" alt="nodo1_flujo_paginas" src="https://github.com/user-attachments/assets/3ff62915-14de-47f7-8ab2-e2eadc4e9d52" />
 
 - **Estado pantalla → Debug estado pantalla:** recibe el estado que publica el nodo.
 - **Entrada mensaje pantalla → Formatear mensaje → Enviar a pantalla:** control manual desde el dashboard.
@@ -119,27 +119,27 @@ Toda la parte de Node-RED del nodo está en la pestaña **P2 Nodo 1 Pantalla**:
 
 **Publicación del estado:** monitor serie del nodo y mensaje recibido en el nodo Debug de Node-RED.
 
-<img width="1310" height="301" alt="Captura desde 2026-11-25 21-51-30" src="https://github.com/user-attachments/assets/3835e5c2-ce37-40ec-a942-2459f23e2e2b" />
+<img width="800" alt="Captura desde 2026-11-25 21-51-30" src="https://github.com/user-attachments/assets/3835e5c2-ce37-40ec-a942-2459f23e2e2b" />
 
-<img width="1707" height="967" alt="Captura desde 2026-11-25 21-51-55" src="https://github.com/user-attachments/assets/870f27b4-dcc1-4e97-85da-4a5f8f1fb515" />
+<img width="900" alt="Captura desde 2026-11-25 21-51-55" src="https://github.com/user-attachments/assets/870f27b4-dcc1-4e97-85da-4a5f8f1fb515" />
 
 Al desconectar la placa, el broker publica el *Last Will* del nodo y Node-RED recibe `online: false`:
 
-<img width="798" height="441" alt="Captura desde 2026-11-25 21-53-08" src="https://github.com/user-attachments/assets/8c8415a4-5b96-4e65-8a38-7dee5900b55f" />
+<img width="600" alt="Captura desde 2026-11-25 21-53-08" src="https://github.com/user-attachments/assets/8c8415a4-5b96-4e65-8a38-7dee5900b55f" />
 
 ### Control desde el dashboard
 En la tarjeta **Nodo 1 – Pantalla** del dashboard se escribe el mensaje, separando las dos líneas
 con `|`. El nodo *Formatear mensaje* lo convierte y lo publica en el topic de la pantalla.
 
-<img width="1919" height="946" alt="Cap5" src="https://github.com/user-attachments/assets/fa9d0eb8-f172-4ee5-8c9c-91f0913147ae" />
+<img width="900" alt="Cap5" src="https://github.com/user-attachments/assets/fa9d0eb8-f172-4ee5-8c9c-91f0913147ae" />
 
 El nodo recibe la orden y la muestra en la pantalla:
 
-<img width="820" height="366" alt="Cap7" src="https://github.com/user-attachments/assets/d28bc558-0756-4690-bbd2-df725b5737bb" />
+<img width="700" alt="Cap7" src="https://github.com/user-attachments/assets/d28bc558-0756-4690-bbd2-df725b5737bb" />
 
 Y confirma por su topic de estado el texto que está mostrando:
 
-<img width="1697" height="905" alt="Cap4" src="https://github.com/user-attachments/assets/c8e861d5-b1fc-436a-801c-a5ee888c3cc0" />
+<img width="900" alt="Cap4" src="https://github.com/user-attachments/assets/c8e861d5-b1fc-436a-801c-a5ee888c3cc0" />
 
 ### Datos de la habitación en la pantalla
 Como en 8 columnas no caben todos los datos a la vez, Node-RED (nodo *Paginas pantalla*) envía
@@ -147,7 +147,7 @@ una página distinta con cada lectura que llega de la habitación 2: temperatura
 luz. Son los datos del nodo 3 (SCD30 + BH1750). La función guarda los últimos valores recibidos,
 así que funciona aunque cada nodo publique solo sus propios campos.
 
-<img width="1871" height="861" alt="nodo1_monitor_paginas" src="https://github.com/user-attachments/assets/532dfdd2-b6e4-49bb-98aa-2ce0250cd6c9" />
+<img width="900" alt="nodo1_monitor_paginas" src="https://github.com/user-attachments/assets/532dfdd2-b6e4-49bb-98aa-2ce0250cd6c9" />
 
 ---
 
