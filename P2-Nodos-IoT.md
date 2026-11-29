@@ -213,7 +213,8 @@ Fritzing, que no da errores.
 
 ### Montaje real
 
-<img width="2040" height="1530" alt="montaje" src="https://github.com/user-attachments/assets/e8ef02be-46b3-46d9-ad9d-5ae9956f6d7a" />
+<img width="2040" height="1530" alt="montaje2" src="https://github.com/user-attachments/assets/eebc6362-8b4a-4a02-b4e3-0936eb716d9b" />
+
 
 
 El nodo está montado en protoboard con los **sensores reales** sobre la **FireBeetle 2 ESP32-S3**;
