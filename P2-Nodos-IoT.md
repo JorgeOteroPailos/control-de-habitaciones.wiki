@@ -436,22 +436,69 @@ El led verde de la placa FireBeetle2 indica actividad del servo (apertura y cier
 
 ### Nota: **Código de programación del Nodo** [carpeta George/hardware](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/George/hardware/nodo_hab1_firebeetle.ino)
 ---
-
 ## Nodo 5 – Calefacción y modo
 **Responsable:** Mohamed Said
-**Código:** [carpeta](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Mohamed)
+**Código:** [Mohamed/nodo5_calefaccion](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Mohamed/nodo5_calefaccion) · Fritzing: [Mohamed/fritzing](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/Mohamed/fritzing) · Flujos de Node-RED: [datos_nodered/flows.json](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/datos_nodered/flows.json)
+
+Nodo de la **habitación 1** que controla la calefacción mediante un módulo de relé y lee un pulsador. No toma decisiones: publica el estado del pulsador y ejecuta las órdenes de calefacción que recibe de Node-RED.
 
 ### Diseño en Fritzing
-<!-- Captura de la vista protoboard -->
+![Breadboard](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/Mohamed/fritzing/nodo5_breadboard.png?raw=true)
+
+En Fritzing se ha usado el modelo **FireBeetle ESP32-E** facilitado en la asignatura. La placa real es una **FireBeetle 2 ESP32-S3**, por lo que la última columna indica los pines del montaje real.
+
+| Componente | Pin del componente | Pin ESP32-E (Fritzing) | Pin ESP32-S3 (montaje real) |
+|---|---|---|---|
+| Módulo de relé (WeMos D1 mini Relay Shield) | 5V | VIN | VCC |
+| Módulo de relé | G | GND | GND |
+| Módulo de relé | D1 (control) | GPIO 13 | GPIO 3 |
+| Pulsador | pata 1 | GPIO 4 | GPIO 38 |
+| Pulsador | pata 2 | GND | GND |
 
 ### Esquemático
-<!-- Captura de la vista esquemático -->
+![Esquemático](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/Mohamed/fritzing/nodo5_esquematico.png?raw=true)
 
 ### PCB
-<!-- Captura de la vista PCB -->
+![PCB](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/Mohamed/fritzing/nodo5_pcb.png?raw=true)
+
+Placa de dos caras, sin errores en la comprobación de reglas de diseño (DRC) de Fritzing.
 
 ### Montaje real
-<!-- Fotos del nodo montado -->
+Todavía no se dispone de los componentes, por lo que, de acuerdo con el profesor, el nodo funciona en **modo simulación** sobre la placa real **FireBeetle 2 ESP32-S3**:
+
+- **Pulsador:** alterna cada minuto entre `false` y `true`.
+- **Relé:** en lugar de activar el relé, se escribe por el monitor serie la acción que se realizaría (`[SIM] Calefaccion -> ON` / `OFF`).
+
+La comunicación MQTT con Node-RED es real. Cuando llegue el hardware basta con poner `#define SIMULAR 0` en el firmware, y se añadirán aquí las fotos del montaje.
+
+**Monitor serie del nodo:** publica su estado cada 10 s y reacciona a las órdenes de calefacción.
+
+![Monitor serie del nodo 5](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/Mohamed/fritzing/Screenshot%202026-05-25%20182106.png?raw=true)
+
+### Firmware
+- **Configuración** al principio del archivo: WiFi, broker, habitación y pines. Los topics se generan a partir de la habitación, así que el mismo código vale para cualquier habitación.
+- **`#define SIMULAR`**: con `1` simula el pulsador y el relé; con `0` usa los componentes reales. Solo cambian las funciones `leerPulsador()` y `aplicarRele()`.
+- **`callback()`**: recibe las órdenes JSON del topic de actuadores y solo atiende las de calefacción (`"actuador":"clima"` o `"calefaccion"`), con valor `ON` / `OFF`.
+- **`loop()`**: si se pierde la conexión con el broker, reintenta cada 5 s; publica el estado cada 10 s y al instante cuando cambia el pulsador.
 
 ### Conexión con Node-RED
-<!-- Topics MQTT que usa y captura del nodo Debug recibiendo/enviando datos -->
+**Bróker MQTT:** `test.mosquitto.org` (puerto `1883`).
+
+| | Topic | Payload |
+|---|---|---|
+| **Publica** (cada 10 s y al cambiar el pulsador) | `roomsenseg3/hab1/sensores` | `{"habitacion":"hab1","nodo":"rele_pulsador","pulsador":false,"rele":"OFF"}` |
+| **Se suscribe** | `roomsenseg3/hab1/actuadores` | `{"habitacion":"hab1","actuador":"clima","valor":"ON"}` / `"OFF"` |
+
+Por el topic de actuadores llegan también las órdenes de luz y ventana de la habitación 1; el nodo solo atiende las de calefacción.
+
+### Flujo de Node-RED
+Toda la parte de Node-RED del nodo está en su propia pestaña:
+
+![Flujo de Node-RED del nodo 5](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/Mohamed/fritzing/d.png?raw=true)
+
+- **Calefacción (ui-switch) → Enrutar MQTT → Publicar Orden:** el interruptor del dashboard se convierte en el JSON `{"habitacion":"hab1","actuador":"clima","valor":"ON"/"OFF"}` y se publica en `roomsenseg3/hab1/actuadores`. La habitación viene del desplegable *Habitación* (nodo *Guardar hab*).
+- **Confirmación Nodo → Formatear → Última Orden:** el nodo está suscrito a `roomsenseg3/hab1/sensores`, filtra los mensajes con `"nodo":"rele_pulsador"` y muestra en el dashboard el estado del relé y del pulsador. El nodo *debug 1* enseña el mensaje completo.
+- **Confirmación Nodo → Pulsador → Modo → Modo:** cada pulsación del botón (flanco de `false` a `true`) cambia el selector de modo del sistema, de modo que el pulsador tiene efecto real en Node-RED.
+
+### Control desde el dashboard
+Al activar *Calefacción* en el dashboard, el nodo recibe la orden y activa el relé (en simulación lo escribe por el monitor serie), y confirma el nuevo estado por su topic de sensores.
