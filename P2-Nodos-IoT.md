@@ -44,8 +44,7 @@ no toma decisiones, muestra el texto que le envía Node-RED y publica su estado 
 lo que está mostrando.
 
 ### Componentes
-- **Pantalla LCD 0802** del kit (Project 47): 8 columnas × 2 filas, interfaz paralela de 16 pines, alimentación a 5 V.
-- **Potenciómetro** del kit: ajusta el contraste de la pantalla (pin V0).
+- **Pantalla LCD 0802** del kit (Project 47): 8 columnas × 2 filas, retroiluminación azul, interfaz paralela de 14 pines (conector de 2 × 7), alimentación a 5 V.
 
 La pantalla se controla en **modo de 4 bits**: solo se usan RS, E y DB4–DB7, y RW va a GND porque
 la pantalla únicamente recibe datos. Así, aunque la LCD funcione a 5 V, nunca envía señales al
@@ -69,9 +68,9 @@ real es una **FireBeetle 2 ESP32-S3**, por lo que el firmware usa los pines de l
 
 | Pin LCD | Función | ESP32-E (Fritzing) | ESP32-S3 (montaje real) |
 |---|---|---|---|
-| 2, 15 | VDD, LED+ (5 V) | VIN | VCC |
-| 1, 5, 16 | VSS, RW, LED− (GND) | GND | GND |
-| 3 | V0 (contraste) | Pata central del potenciómetro | Pata central del potenciómetro |
+| 2 | VDD (5 V) | VIN | VCC |
+| 1, 5 | VSS, RW (GND) | GND | GND |
+| 3 | V0 (contraste) | Pata central del potenciómetro | GND |
 | 4 | RS | GPIO 25 | GPIO 38 (D3) |
 | 6 | E | GPIO 26 | GPIO 18 (D6) |
 | 11 | DB4 | GPIO 16 | GPIO 9 (D7) |
@@ -79,15 +78,34 @@ real es una **FireBeetle 2 ESP32-S3**, por lo que el firmware usa los pines de l
 | 13 | DB6 | GPIO 18 | GPIO 13 (D11) |
 | 14 | DB7 | GPIO 19 | GPIO 17 (SCK) |
 
-El potenciómetro va con sus patas laterales a 5 V y GND. En la ESP32-S3 se han evitado los GPIO
-19 y 20 (USB), 21 (LED de la placa), 47 (botón de la placa) y 1 y 2 (I²C).
+En el diseño de Fritzing se usó una LCD de 16 pines con un potenciómetro para el contraste. La
+pantalla real tiene 14 pines (sin los pines 15 y 16 de la retroiluminación, que va alimentada por
+el propio módulo) y no necesita potenciómetro: V0 va directamente a GND.
+
+En la ESP32-S3 se han evitado los GPIO 19 y 20 (USB), 21 (LED de la placa), 47 (botón de la placa) y 1 y 2 (I²C).
 
 ### Montaje real
-Todavía no se dispone de la pantalla, por lo que, de acuerdo con el profesor, el nodo funciona en
-**modo simulación** sobre la placa real **FireBeetle 2 ESP32-S3**: en lugar de escribir en la LCD,
-muestra por el monitor serie las dos líneas de 8 caracteres que aparecerían en ella, entre barras
-`|` que marcan el ancho de la pantalla. La comunicación MQTT con Node-RED es real. Cuando llegue
-el hardware basta con poner `#define USAR_LCD_REAL 1`, y se añadirán aquí las fotos del montaje.
+El nodo está montado con la **pantalla LCD 0802 real** sobre la **FireBeetle 2 ESP32-S3**, con las
+conexiones de la tabla anterior. Ya no hay ninguna parte simulada: con `#define USAR_LCD_REAL 1`
+el firmware escribe directamente en la pantalla. La comunicación MQTT es la misma que en la
+simulación, así que no hizo falta cambiar nada en Node-RED.
+
+Al conectarse al broker, el nodo recibe el último texto publicado en su topic (que se guarda con
+*retain*), lo muestra en la pantalla y lo confirma en su topic de estado. En este caso es una de
+las páginas con los datos de la habitación que envía Node-RED (`Temp` / `22.8 C`):
+
+<img width="600" alt="WhatsApp Image 2026-12-13 at 22 50 20" src="https://github.com/user-attachments/assets/392a3106-a271-4c4c-92e3-336aa601f7e7" />
+
+
+**Diferencias respecto a lo previsto:**
+- La pantalla recibida tiene **14 pines en un conector de 2 × 7**, en lugar de 16 pines en una
+  fila, así que la posición física de cada pin es distinta a la del diseño de Fritzing. Las
+  conexiones a la ESP32 y el firmware no cambian.
+- **No hizo falta el potenciómetro** de contraste: con V0 conectado a GND el texto se lee
+  correctamente. Las celdas vacías se ven ligeramente marcadas porque el contraste es el máximo.
+- La pantalla **tiene que alimentarse a 5 V** (pin VCC de la placa). Conectada a 3,3 V se enciende
+  la retroiluminación, pero no hay contraste suficiente para ver los caracteres. Con 5 V funciona
+  sin problemas con las señales de 3,3 V del ESP32, sin adaptador de niveles.
 
 ### Firmware
 - **Configuración** al principio del archivo: WiFi, broker, topics, pines y tamaño de la pantalla.
