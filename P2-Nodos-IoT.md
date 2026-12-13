@@ -440,14 +440,16 @@ El led verde de la placa FireBeetle2 indica actividad del servo (apertura y cier
     ```
    
 <img width="600" height="400" alt="bugs_nodo4" src="https://github.com/user-attachments/assets/cde52706-c24a-40ba-9ca7-56c228c4510f" />
-<img width="400" height="400" alt="graf_mqtt" src="https://github.com/user-attachments/assets/0a5c3a6f-0641-4bb4-9485-b309fdb061e1" />
- *(También procesa `"actuador": "luz"` y `"actuador": "clima"` con valores `"ON"` / `"OFF"`).*
+<img width="600" height="400" alt="graf_mqtt" src="https://github.com/user-attachments/assets/0a5c3a6f-0641-4bb4-9485-b309fdb061e1" />
+ 
+*(También procesa `"actuador": "luz"` y `"actuador": "clima"` con valores `"ON"` / `"OFF"`).*
 * **Publicación (Telemetría y confirmación de estado real):**
   * **Tópico:** `roomsenseg3/hab1/sensores`
   * **Payload JSON enviado cada 5 s y ante cambios de estado:**
     ```json
     { "habitacion": "hab1", "ventana": "CERRADA", "angulo": 0, "luz": "ON", "calefaccion": "OFF" }
     ```
+
 <img width="600" height="400" alt="Telemetria_Nodo4" src="https://github.com/user-attachments/assets/2f0b9e3a-ec77-4671-b059-8e3367cf2cfe" />
 
 ### Nota: **Código de programación del Nodo (firmware)** [carpeta George/hardware](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/George/hardware/nodo_hab1_firebeetle.ino)
