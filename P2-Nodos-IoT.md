@@ -389,7 +389,7 @@ que también publica datos de prueba en la habitación 2.
 <img width="800" height="500" alt="Nodo_George1" src="https://github.com/user-attachments/assets/9e0aefe0-508e-4ce6-bc12-886179786ed4" />
 
 * **Actuadores y sensores integrados:**
-  * **Servomotor SG90** (accionamiento de ventana) conectado al pin PWM **`D2` (`GPIO 3`)** y alimentado a `5V` (`VCC`).
+  * **Microservo 9G** (accionamiento de ventana) conectado al pin PWM **`D2` (`GPIO 3`)** y alimentado a `5V` (`VCC`).
   * **Sensor de efecto Hall** (fin de carrera magnético de confirmación de cierre) conectado a **`D3` (`GPIO 38`)** con resistencia `INPUT_PULLUP` interna.
   * **LEDs de modelado / carga:** LED indicador de luz de habitación en **`D5` (`GPIO 7`)** y LED indicador de calefacción en **`D6` (`GPIO 16`)**, más el **LED azul integrado (`D13` / `GPIO 21`)** como monitor de actividad del motor en tiempo real.
 * **Arquitectura modular del firmware:** Implementado mediante directivas de preprocesador (`#define USAR_...`) y máquina de estados no bloqueante (`millis()`), permitiendo activar o desincorporar sensores y actuadores individualmente sin detener el bucle MQTT ni afectar al resto de módulos.
@@ -402,7 +402,7 @@ que también publica datos de prueba en la habitación 2.
 
 | Componente | Pin del componente | Pin FireBeetle 2 ESP32-S3 | Configuración / Notas |
 | :--- | :--- | :---: | :--- |
-| **Servomotor SG90** | Señal PWM (Naranja) | **`D2` (`GPIO 3`)** | PWM 50 Hz (`ESP32Servo`), `VCC` a `5V`, `GND` común |
+| **Microservo 9G** | Señal PWM (Naranja) | **`D2` (`GPIO 3`)** | PWM 50 Hz (`ESP32Servo`), `VCC` a `5V`, `GND` común |
 | **Sensor Efecto Hall** | Señal Digital (`DO`) | **`D3` (`GPIO 38`)** | `INPUT_PULLUP` (`LOW` = imán detectado / ventana cerrada) |
 | **Luz habitación (LED)** | Ánodo (`+`) | **`D5` (`GPIO 7`)** | Salida digital (`OUTPUT`) con resistencia de `220 Ω` a `GND` |
 | **Calefacción (LED)** | Ánodo (`+`) | **`D6` (`GPIO 16`)** | Salida digital (`OUTPUT`) con resistencia de `220 Ω` a `GND` |
@@ -413,9 +413,16 @@ que también publica datos de prueba en la habitación 2.
 
 * Montaje prototipo en **protoboard** sobre la placa **DFRobot FireBeetle 2 ESP32-S3** con resistencias limitadoras de `220 Ω` para las etapas de salida y bus común de alimentación (`3V3`, `5V` y `GND`), listo para migración a placa perforada o PCB.
 
-### Montaje real (La salida del servo SG90 y entrada del sensor Hall simuladas por falta de componentes)
-* **Control en lazo cerrado (Servo + Sensor Hall):** Al recibir la orden de cierre por MQTT, el servomotor avanza progresivamente **mientras el sensor Hall no confirme presencia magnética (`HIGH`)**. En el instante en que el imán alcanza el sensor (`LOW`), el firmware detiene el motor al momento para evitar sobreesfuerzos mecánicos y publica la confirmación hacia Node-RED.
-* **Pruebas en vivo:** Verificado el accionamiento bidireccional entre el **Dashboard 2.0 y la placa física (encendido de indicadores de luz/calefacción y monitorización del recorrido de apertura y cierre de ventana).
+
+<img width="600" height="500" alt="20261213_142745" src="https://github.com/user-attachments/assets/0eb9a4cf-cac5-47ad-90d9-b3070f8c24be" />
+
+### Montaje real.
+* **Control en lazo cerrado (Servo + Sensor Hall):** Al recibir la orden de cierre por MQTT, el microservo avanza progresivamente **mientras el sensor Hall no confirme presencia magnética (`HIGH`)**. En el instante en que el imán alcanza el sensor (`LOW`), el firmware detiene el motor al momento para evitar sobreesfuerzos mecánicos y publica la confirmación hacia Node-RED.
+* **Pruebas en vivo:** Verificado el accionamiento bidireccional entre el **Dashboard 2.0 y la placa física. Se aprecia encendido de indicadores de luz/calefacción y monitorización del recorrido de apertura y cierre de ventana.
+
+
+https://github.com/user-attachments/assets/f4c7aef4-b274-48f9-9aa1-f6be0ec1fbe4
+
 
 <img width="600" height="500" alt="20261128_201240" src="https://github.com/user-attachments/assets/ec1855e4-3beb-44b7-a67b-866ca460dc9b" />
 
