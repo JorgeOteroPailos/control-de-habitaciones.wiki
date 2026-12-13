@@ -411,7 +411,8 @@ que también publica datos de prueba en la habitación 2.
 ### PCB
 <img width="600" height="500" alt="PCB_Nodo_George" src="https://github.com/user-attachments/assets/2547e9e2-135d-47bf-8efd-8f4f05db8923" />
 
-* Montaje prototipo en **protoboard** sobre la placa **DFRobot FireBeetle 2 ESP32-S3** con resistencias limitadoras de `220 Ω` para las etapas de salida y bus común de alimentación (`3V3`, `5V` y `GND`), listo para migración a placa perforada o PCB.
+### Montaje prototipo en **protoboard** 
+* Sobre la placa **DFRobot FireBeetle 2 ESP32-S3** con resistencias limitadoras de `220 Ω` para las etapas de salida y bus común de alimentación (`3V3`, `5V` y `GND`), listo para migración a placa perforada o PCB.
 
 
 <img width="600" height="500" alt="20261213_142745" src="https://github.com/user-attachments/assets/0eb9a4cf-cac5-47ad-90d9-b3070f8c24be" />
@@ -438,11 +439,12 @@ El led verde de la placa FireBeetle2 indica actividad del servo (apertura y cier
     ```json
     { "habitacion": "hab1", "actuador": "ventana", "valor": "ABIERTA" }
     ```
-   
-<img width="600" height="400" alt="bugs_nodo4" src="https://github.com/user-attachments/assets/cde52706-c24a-40ba-9ca7-56c228c4510f" />
-<img width="600" height="400" alt="graf_mqtt" src="https://github.com/user-attachments/assets/0a5c3a6f-0641-4bb4-9485-b309fdb061e1" />
+*(También procesa `"actuador": "luz"` y `"actuador": "clima"` con valores `"ON"` / `"OFF"`).* 
  
-*(También procesa `"actuador": "luz"` y `"actuador": "clima"` con valores `"ON"` / `"OFF"`).*
+<img width="700" height="400" alt="bugs_nodo4" src="https://github.com/user-attachments/assets/cde52706-c24a-40ba-9ca7-56c228c4510f" />
+<img width="700" height="600" alt="graf_mqtt" src="https://github.com/user-attachments/assets/0a5c3a6f-0641-4bb4-9485-b309fdb061e1" />
+ 
+
 * **Publicación (Telemetría y confirmación de estado real):**
   * **Tópico:** `roomsenseg3/hab1/sensores`
   * **Payload JSON enviado cada 5 s y ante cambios de estado:**
