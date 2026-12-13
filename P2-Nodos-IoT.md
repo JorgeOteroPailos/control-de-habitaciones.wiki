@@ -188,15 +188,26 @@ que recibe de Node-RED.
 Placa de dos caras: las pistas en naranja van por la cara superior y las amarillas por la inferior.
 
 ### Montaje real
-Todavía no se dispone de los componentes, por lo que, de acuerdo con el profesor, el nodo
-funciona en **modo simulación** sobre la placa real **FireBeetle 2 ESP32-S3**:
 
-- **PIR:** la presencia alterna cada minuto entre `false` y `true`.
-- **Luz:** en lugar de encender el LED, se escribe por el monitor serie la acción que se
-  realizaría (`[SIM] Luz -> ENCENDIDA` / `APAGADA`).
+<img width="800" alt="Nodo2MontajeReal" src="https://github.com/user-attachments/assets/bb0acf0f-f4d9-4fe6-ba1c-36d71a435c3f">
 
-La comunicación MQTT con Node-RED es real. Cuando lleguen los componentes basta con poner
-`#define SIMULAR 0` en el firmware, y se añadirán aquí las fotos del montaje.
+
+El nodo está montado en protoboard con los **componentes reales** sobre la **FireBeetle 2 ESP32-S3**;
+ya no hay ninguna parte simulada. A la izquierda están el sensor PIR y el módulo LED de 3 W, unidos
+con cables a los pines de la placa, y a la derecha la placa, alimentada por USB.
+
+Con `#define SIMULAR 0` el firmware lee el PIR y acciona el LED reales. Se conectó todo y
+funciona correctamente:
+
+- **PIR:** detecta la presencia y el nodo la publica cada 5 s en `roomsenseg3/hab1/sensores`.
+- **Luz:** al recibir la orden `ON` de Node-RED, ya sea desde el dashboard o desde la lógica
+  automática de la habitación, el LED se enciende, y se apaga con `OFF`.
+- **Comunicación MQTT:** es la misma que en la simulación, así que no hizo falta cambiar nada
+  en Node-RED.
+
+Luz encendida tras recibir la orden de Node-RED:
+
+<img width="800" alt="Nodo2LuzEncendida" src="https://github.com/user-attachments/assets/7aab4aab-290e-470b-8c3b-e5ad0d8a2368">
 
 ### Firmware
 El código está organizado para que sea fácil pasar de la simulación al hardware real:
