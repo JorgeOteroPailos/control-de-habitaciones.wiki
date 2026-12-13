@@ -66,3 +66,5 @@ en una pantalla local, y el modo (ventilar o calefactar) se puede cambiar manual
 ## Prácticas
 - [P1 – Arquitectura Cloud con Node-RED](P1-Arquitectura-Cloud)
 - [P2 – Nodos IoT](P2-Nodos-IoT)
+- [P3 – Cloudlet (Edge Computing)](P3-‐-Cloudlet)
+- [P4 – Fog Computing](P4-Fog)
