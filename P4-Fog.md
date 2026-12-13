@@ -152,6 +152,7 @@ Justo después de volver al Fog, el nodo recibe una orden de luz desde Node-RED 
 órdenes también llegan a través del Fog y el puente. Node-RED sigue recibiendo los datos del nodo:
 
 <img width="500" alt="Captura desde 2026-12-12 17-55-29" src="https://github.com/user-attachments/assets/893c33bb-b7f8-47c5-979b-82b9c5fec92d" />
+
 ---
 
 ## 4. Montaje
