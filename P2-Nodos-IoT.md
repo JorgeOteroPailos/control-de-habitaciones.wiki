@@ -426,14 +426,12 @@ https://github.com/user-attachments/assets/f4c7aef4-b274-48f9-9aa1-f6be0ec1fbe4
 
 <img width="600" height="500" alt="20261128_201240" src="https://github.com/user-attachments/assets/ec1855e4-3beb-44b7-a67b-866ca460dc9b" />
 
-### Pruebas de funcionamiento, conexión y comunicación.
-Led amarillo iluminación, led rojo sobre el protoboard calefacción.( Se pueden desincorporar estas señales, es solo para prueba de bidireccionalidad) 
+### Pruebas de comunicación terminal serial.
 
-<img width="600" height="500" alt="20261128_202422" src="https://github.com/user-attachments/assets/361e6f8d-7369-4377-b940-af2ed5dbc3af" />
+<img width="600" height="500" alt="20261213_143101" src="https://github.com/user-attachments/assets/123ddb61-350d-433b-8ba0-bcceb1d91c6e" />
 
+Led amarillo actuador de iluminación, led rojo sobre el protoboard actuador de calefacción, microservo 9G y final de carrera con el sensor Hall.Estas señales actuadoras pueden activarse o desactivarse en funcion de los requerimientos y adecuarse a cualquier ambiente o recinto (ver codigo firmware). 
 El led verde de la placa FireBeetle2 indica actividad del servo (apertura y cierre de ventana).
-<img width="600" height="400" alt="20261128_202500" src="https://github.com/user-attachments/assets/96e0feaa-29ae-42c3-8df8-e6e1f1e67a8c" />
-<img width="600" height="200" alt="Monitor_Nodo" src="https://github.com/user-attachments/assets/d1abd2c1-559f-41b5-9e35-850533955a01" />
 
 ### Conexión con Node-RED
 ***Bróker MQTT:** `test.mosquitto.org` (Puerto `1883`).
@@ -452,7 +450,7 @@ El led verde de la placa FireBeetle2 indica actividad del servo (apertura y cier
     ```
 <img width="300" height="300" alt="graf_mqtt" src="https://github.com/user-attachments/assets/0a5c3a6f-0641-4bb4-9485-b309fdb061e1" />
 
-### Nota: **Código de programación del Nodo** [carpeta George/hardware](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/George/hardware/nodo_hab1_firebeetle.ino)
+### Nota: **Código de programación del Nodo (firmware)** [carpeta George/hardware](https://github.com/JorgeOteroPailos/control-de-habitaciones/blob/main/George/hardware/nodo_hab1_firebeetle.ino)
 ---
 ## Nodo 5 – Calefacción y modo
 **Responsable:** Mohamed Said
