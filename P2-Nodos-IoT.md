@@ -167,15 +167,15 @@ que recibe de Node-RED.
 | Componente | Pin del componente | Pin de la placa | Notas |
 |---|---|---|---|
 | Sensor PIR | VDD | VIN (5 V) | Alimentado desde la entrada de alimentación externa |
-| Sensor PIR | SIG | GPIO 17 | Entrada digital: `HIGH` = presencia detectada |
+| Sensor PIR | SIG | D11 (GPIO 13)| Entrada digital: `HIGH` = presencia detectada |
 | Sensor PIR | GND | GND | GND común |
-| Módulo LED (luz de la habitación) | S | GPIO 16 | Salida digital; el módulo incluye su propio transistor y resistencias |
+| Módulo LED (luz de la habitación) | S | D10 (GPIO 14) | Salida digital; el módulo incluye su propio transistor y resistencias |
 | Módulo LED (luz de la habitación) | + / − | VIN / GND | |
 | Conector de alimentación | + / − | VIN / GND | Alimentación externa del nodo |
 
-> En Fritzing se ha usado el modelo **FireBeetle ESP32-E** facilitado en la asignatura. La placa
-> real es una **FireBeetle 2 ESP32-S3**, por lo que la numeración de los pines se ajustará en el
-> montaje final.
+> En Fritzing se ha usado el modelo **FireBeetle ESP32-E** facilitado en la asignatura, donde D10 y
+> D11 son los GPIO 17 y 16. La placa real es una **FireBeetle 2 ESP32-S3**, en la que D10 es el
+> GPIO 14 y D11 el GPIO 13.
 
 ### Esquemático
 <img width="1401" alt="Nodo2esquematico" src="https://github.com/user-attachments/assets/45cc3008-c293-48d5-8085-8b1654d1efb3" />
