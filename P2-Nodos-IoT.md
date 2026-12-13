@@ -386,7 +386,7 @@ que también publica datos de prueba en la habitación 2.
 **Responsable:** George Raynnier Cardozo M.
 **Código:** [carpeta](https://github.com/JorgeOteroPailos/control-de-habitaciones/tree/main/George/)
 ### Diseño en Fritzing
-<img width="800" height="500" alt="Nodo_George1" src="https://github.com/user-attachments/assets/9e0aefe0-508e-4ce6-bc12-886179786ed4" />
+<img width="900" height="600" alt="Nodo_George1" src="https://github.com/user-attachments/assets/9e0aefe0-508e-4ce6-bc12-886179786ed4" />
 
 * **Actuadores y sensores integrados:**
   * **Microservo 9G** (accionamiento de ventana) conectado al pin PWM **`D2` (`GPIO 3`)** y alimentado a `5V` (`VCC`).
@@ -395,7 +395,7 @@ que también publica datos de prueba en la habitación 2.
 * **Arquitectura modular del firmware:** Implementado mediante directivas de preprocesador (`#define USAR_...`) y máquina de estados no bloqueante (`millis()`), permitiendo activar o desincorporar sensores y actuadores individualmente sin detener el bucle MQTT ni afectar al resto de módulos.
 
 * **Microcontrolador:** DFRobot FireBeetle 2 ESP32-S3 (V1.0).
-<img width="400" height="300" alt="PinOut FIREBEETLE 2 ESP32S3" src="https://github.com/user-attachments/assets/b38f014d-4426-4e12-9333-2b9b5a8e9f94" />
+<img width="500" height="400" alt="PinOut FIREBEETLE 2 ESP32S3" src="https://github.com/user-attachments/assets/b38f014d-4426-4e12-9333-2b9b5a8e9f94" />
 
 ### Esquemático
 <img width="600" height="500" alt="Esquematico_Nodo_George1" src="https://github.com/user-attachments/assets/540e1347-3042-485b-8286-4b62eee655bf" />
@@ -422,9 +422,6 @@ que también publica datos de prueba en la habitación 2.
 
 
 https://github.com/user-attachments/assets/f4c7aef4-b274-48f9-9aa1-f6be0ec1fbe4
-
-
-<img width="600" height="500" alt="20261128_201240" src="https://github.com/user-attachments/assets/ec1855e4-3beb-44b7-a67b-866ca460dc9b" />
 
 ### Pruebas de comunicación terminal serial.
 
